@@ -515,11 +515,12 @@ html.intro-seen .opening,
   transition: transform 1.3s var(--ease);
 }
 .opening.b4 .op-title {
-  transform: translateY(-30vh);
+  transform: translateY(-26vh);
 }
 .op-name {
   font-family: var(--display);
-  font-size: clamp(4.6rem, 20vw, 15rem);
+  /* sized by width and height, so the name never rises into the dark letterbox bar */
+  font-size: clamp(4.6rem, min(20vw, 26vh), 15rem);
   line-height: 0.82;
   color: var(--ink);
   text-shadow: 0 10px 50px rgba(217, 179, 106, 0.45);
@@ -1094,6 +1095,55 @@ html.entered .hi {
 .poster.dark::before {
   background: radial-gradient(120% 90% at 85% 10%, rgba(233, 207, 150, 0.28), transparent 55%),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 28px);
+}
+/* Photo posters: a real image with a soft dark wash so the titles stay readable */
+.poster > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.poster.photo::before {
+  z-index: 1;
+  background: linear-gradient(0deg, rgba(26, 12, 18, 0.88) 0%, rgba(26, 12, 18, 0.45) 42%, rgba(26, 12, 18, 0.08) 72%, rgba(26, 12, 18, 0.18) 100%);
+}
+.poster.photo .glyph {
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.14);
+}
+.poster.soft > img {
+  filter: blur(3px) saturate(0.85);
+  transform: scale(1.08);
+}
+.poster > img.poster-cutout {
+  position: absolute;
+  inset: auto 4% 0 auto;
+  height: 112%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 12px 20px rgba(90, 50, 30, 0.3));
+}
+.poster-logo {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44%;
+  max-width: 9.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.45rem;
+  background: #fff;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+}
+.poster-logo img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
 }
 .glyph {
   position: absolute;
@@ -1759,6 +1809,12 @@ html.js [data-stagger].in > * {
 }
 .season-foot-copy .magnetic {
   margin-top: 1.25rem;
+  margin-right: 0.5rem;
+}
+.btn-ig svg {
+  width: 18px;
+  height: 18px;
+  color: #c13584;
 }
 .space-grid {
   display: grid;
@@ -1948,8 +2004,15 @@ html.js [data-stagger].in > * {
 .top-poster.dark .top-orn {
   color: rgba(233, 207, 150, 0.3);
 }
+.top-poster > img {
+  border-radius: inherit;
+}
+.top-poster.photo::after {
+  z-index: 2;
+}
 .top-label {
   position: relative;
+  z-index: 2;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.24em;
@@ -1958,6 +2021,7 @@ html.js [data-stagger].in > * {
 }
 .top-name {
   position: relative;
+  z-index: 2;
   margin-top: 0.25rem;
   font-family: var(--display);
   font-size: 1.8rem;
@@ -2032,7 +2096,7 @@ html.js [data-stagger].in > * {
   justify-content: center;
   min-height: 100svh;
   overflow: hidden;
-  padding: 6rem 1rem 10rem;
+  padding: 6rem 1rem 11rem;
   text-align: center;
   scroll-margin-top: 0;
 }
@@ -2141,6 +2205,59 @@ html.js [data-stagger].in > * {
 .finale-details a:hover {
   color: var(--gold-deep);
   border-color: var(--gold);
+}
+.finale-follow {
+  position: relative;
+  margin-top: 2.25rem;
+}
+.finale-follow-label {
+  margin-bottom: 0.8rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.finale-follow-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.ig-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1.1rem 0.55rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.7);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.3s, box-shadow 0.4s, transform 0.3s var(--ease);
+}
+.ig-link svg {
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  padding: 7px;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.ig-link small {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.ig-link:hover {
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px -16px rgba(138, 101, 38, 0.6);
+  transform: translateY(-2px);
 }
 .finale-links {
   position: relative;
