@@ -2,7 +2,7 @@
 <html lang="en-IN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Archana Prasad | Managing Director, SASA Digitals &amp; SASA Party Hall</title>
     <meta
       name="description"
@@ -13,8 +13,8 @@
     <link rel="canonical" href="https://archana-prasad-portfolio.jai-surya.workers.dev/" />
 
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Archana Prasad | Managing Director" />
-    <meta property="og:description" content="SASA Digitals · SASA Party Hall · SASA Events (coming soon). Valasaravakkam, Chennai." />
+    <meta property="og:title" content="Archana Prasad | The SASA Story" />
+    <meta property="og:description" content="Managing Director of SASA Digitals and SASA Party Hall. SASA Events coming soon. Valasaravakkam, Chennai." />
     <meta property="og:image" content="https://archana-prasad-portfolio.jai-surya.workers.dev/media/archana.webp" />
     <meta property="og:url" content="https://archana-prasad-portfolio.jai-surya.workers.dev/" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -22,16 +22,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="preload" as="image" href="/media/archana.webp" fetchpriority="high" />
     <link rel="stylesheet" href="/styles.css" />
     <script>
-      document.documentElement.classList.add('js');
-      try {
-        if (sessionStorage.getItem('ap-intro')) document.documentElement.classList.add('intro-seen');
-      } catch (e) {}
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          if (sessionStorage.getItem('ap-opening')) d.classList.add('intro-seen');
+        } catch (e) {}
+        if (!d.classList.contains('intro-seen')) d.classList.add('op-lock');
+      })();
     </script>
 
     <script type="application/ld+json">
@@ -53,352 +57,701 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 
-    <!-- opening curtain: monogram drawn in gold, then lifted -->
-    <div class="intro" aria-hidden="true">
-      <div class="intro-inner">
-        <svg class="intro-mark" viewBox="0 0 120 120">
-          <circle cx="60" cy="60" r="56" />
-          <circle cx="60" cy="60" r="50" class="thin" />
-        </svg>
-        <span class="intro-ap">AP</span>
-        <span class="intro-name">Archana Prasad</span>
+    <!-- ═══ Opening titles: studio card → ARCHANA → PRASAD → portrait → role → ▶ Enter ═══ -->
+    <div class="opening" role="dialog" aria-modal="true" aria-label="Opening titles">
+      <div class="op-glow" aria-hidden="true"></div>
+      <div class="op-bar op-bar-top" aria-hidden="true"></div>
+      <div class="op-bar op-bar-bottom" aria-hidden="true"></div>
+      <p class="op-studio" aria-hidden="true">A SASA ORIGINAL</p>
+      <div class="op-portrait" aria-hidden="true"><img src="/media/archana.webp" width="900" height="1236" alt="" /></div>
+      <div class="op-vignette" aria-hidden="true"></div>
+      <div class="op-title">
+        <p class="op-name">ARCHANA</p>
+        <p class="op-tag">PRASAD</p>
       </div>
+      <div class="op-bottom">
+        <p class="op-role"><span>Managing Director</span> • <span>SASA Digitals</span> • <span>SASA Party Hall</span></p>
+        <span class="magnetic" data-magnetic>
+          <button type="button" class="op-play" data-cursor="play" data-op-enter><span aria-hidden="true">▶</span> ENTER</button>
+        </span>
+      </div>
+      <button type="button" class="op-skip" data-op-enter>SKIP INTRO</button>
     </div>
 
-    <div class="progress" aria-hidden="true"><span></span></div>
-
+    <!-- ═══ Header ═══ -->
     <header class="site-header" data-header>
-      <div class="wrap header-inner">
+      <div class="gutter header-inner">
         <a href="#top" class="wordmark" aria-label="Archana Prasad, back to top">
-          <span class="monogram" aria-hidden="true">AP</span>
+          <span class="sm-badge" aria-hidden="true">AP</span>
           <span class="wordmark-text">Archana Prasad</span>
         </a>
         <nav class="nav" aria-label="Main">
-          <a href="#about">About</a>
-          <a href="#ventures">Ventures</a>
-          <a href="#values">Values</a>
+          <a href="#about">The Pilot</a>
+          <a href="#seasons">Seasons</a>
+          <a href="#occasions">Top Occasions</a>
+          <a href="#values">The SASA Way</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a class="btn btn-gold btn-small" href="https://wa.me/916382647949?text=Hello%20Archana%20ma%E2%80%99am%2C%20I%20would%20like%20to%20connect%20with%20you." target="_blank" rel="noopener">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp" /></svg>
-          <span>WhatsApp</span>
-        </a>
+        <div class="header-actions">
+          <button type="button" class="nav-play" data-play-intro data-cursor="play"><span aria-hidden="true">▶</span> Play Intro</button>
+          <a class="btn btn-gold btn-small" href="https://wa.me/916382647949?text=Hello%20Archana%20ma%E2%80%99am%2C%20I%20would%20like%20to%20connect%20with%20you." target="_blank" rel="noopener" aria-label="WhatsApp 63826 47949">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp" /></svg>
+            <span class="hide-sm">WhatsApp</span>
+          </a>
+        </div>
       </div>
     </header>
 
     <main id="main">
-      <!-- ── Hero ── -->
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <canvas class="gold-dust" aria-hidden="true"></canvas>
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow hero-in" style="--d: 0.1s">Managing Director · SASA</p>
-            <h1 id="hero-title" class="hero-title" aria-label="Archana Prasad">
-              <span class="name-line" data-letters>Archana</span>
-              <span class="name-line gold-text italic" data-letters>Prasad</span>
-            </h1>
-            <p class="hero-lead hero-in" style="--d: 1.1s">Where brands rise and <em class="gold-text">celebrations shine.</em></p>
-            <p class="hero-sub hero-in" style="--d: 1.25s">
-              Leading a family of ventures in Chennai that helps businesses grow online and gives families a grand stage for life’s most cherished moments.
-            </p>
-            <div class="hero-actions hero-in" style="--d: 1.4s">
-              <a class="btn btn-gold" href="tel:+916382647949">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone" /></svg>
-                <span>Call 63826 47949</span>
-              </a>
-              <a class="btn btn-line" href="#ventures">
-                <span>Discover the ventures</span>
-                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-down" /></svg>
-              </a>
-            </div>
-          </div>
+      <!-- ═══ Billboard ═══ -->
+      <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+        <div class="hero-atmos" aria-hidden="true" data-hero-glow>
+          <span class="glow glow-gold"></span>
+          <span class="glow glow-blush"></span>
+        </div>
+        <canvas class="particles" data-particles="54" aria-hidden="true"></canvas>
+        <div class="streaks" aria-hidden="true">
+          <span class="streak" style="left: 40%; top: 22%; width: 50vw; animation-delay: 1.2s"></span>
+          <span class="streak" style="left: 30%; top: 64%; width: 40vw; animation-delay: 3.6s"></span>
+          <span class="streak" style="left: 55%; top: 44%; width: 30vw; animation-delay: 5.2s"></span>
+        </div>
 
-          <div class="hero-portrait hero-in" style="--d: 0.4s">
-            <div class="halo" aria-hidden="true"></div>
-            <div class="arch" aria-hidden="true" data-parallax="-0.04"></div>
-            <div class="arch-line" aria-hidden="true" data-parallax="0.03"></div>
-            <img src="/media/archana.webp" width="900" height="1236" alt="Archana Prasad, Managing Director, in a magenta blouse and olive silk saree" fetchpriority="high" data-parallax="-0.07" />
-            <div class="float-card float-a" aria-hidden="true">
-              <span class="float-num">01</span>
-              <span>SASA <strong>Digitals</strong></span>
-            </div>
-            <div class="float-card float-b" aria-hidden="true">
-              <span class="float-num">02</span>
-              <span>SASA <strong>Party Hall</strong></span>
-            </div>
+        <div class="hero-portrait" data-hero-portrait>
+          <div class="hero-portrait-inner" data-hero-tilt>
+            <div class="rim" aria-hidden="true"></div>
+            <img src="/media/archana.webp" width="900" height="1236" alt="Archana Prasad, Managing Director, in a magenta blouse and olive silk saree" fetchpriority="high" />
+            <div class="chip chip-a" data-depth="1" aria-hidden="true"><div><p>3,800 sq. ft.</p><span>SASA Party Hall</span></div></div>
+            <div class="chip chip-b" data-depth="-1" aria-hidden="true"><div><p>Brands that grow</p><span>SASA Digitals</span></div></div>
+            <div class="chip chip-c" data-depth="0.6" aria-hidden="true"><div><p>Coming soon</p><span>SASA Events</span></div></div>
           </div>
         </div>
-        <a class="scroll-cue" href="#about" aria-label="Scroll to About">
-          <span></span>
-        </a>
+
+        <div class="hero-fade-x" aria-hidden="true"></div>
+        <div class="hero-fade-y" aria-hidden="true"></div>
+        <div class="hero-fade-b" aria-hidden="true"></div>
+
+        <div class="gutter hero-copy" data-hero-copy>
+          <p class="series-mark hi"><span class="sm-badge" aria-hidden="true">S</span> A SASA ORIGINAL</p>
+          <h1 id="hero-title" class="hero-name hi" aria-label="Archana Prasad">
+            <span class="shimmer" aria-hidden="true">ARCHANA</span>
+          </h1>
+          <p class="hero-last hi" aria-hidden="true">PRASAD</p>
+
+          <div class="hero-meta hi">
+            <span class="meta-badge">MD</span>
+            <span>Valasaravakkam, Chennai</span>
+            <i></i><span>3 Ventures</span>
+            <i></i><span>2 Now Showing</span>
+            <i></i><span>1 Coming Soon</span>
+          </div>
+          <p class="hero-tagline hi"><span>Managing Director</span> • <span>SASA Digitals</span> • <span>SASA Party Hall</span></p>
+          <p class="hero-lead hi">Where brands rise and <em>celebrations shine.</em></p>
+          <p class="hero-intro hi">
+            Leading a family of ventures in Chennai that helps businesses grow online and gives families a grand stage for life’s most cherished moments.
+          </p>
+
+          <div class="hero-actions hi">
+            <span class="magnetic" data-magnetic>
+              <button type="button" class="btn btn-ink" data-play-intro data-cursor="play"><span class="btn-glyph" aria-hidden="true">▶</span> Play Intro</button>
+            </span>
+            <span class="magnetic" data-magnetic>
+              <a class="btn btn-glass" href="#seasons"><span class="btn-glyph plus" aria-hidden="true">＋</span> The Ventures</a>
+            </span>
+            <a class="btn-round" href="#about" aria-label="More about Archana">ⓘ</a>
+          </div>
+        </div>
+
+        <div class="hero-whiteout" aria-hidden="true" data-hero-whiteout></div>
       </section>
 
-      <!-- ── Marquee ── -->
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>Weddings</span><i>✦</i><span>Branding</span><i>✦</i><span>Receptions</span><i>✦</i><span>Websites</span><i>✦</i><span>Engagements</span><i>✦</i><span>Social Media</span><i>✦</i><span>Birthdays</span><i>✦</i><span>Meta &amp; Google Ads</span><i>✦</i><span>Corporate Meetings</span><i>✦</i><span>Lead Generation</span><i>✦</i>
-          <span>Weddings</span><i>✦</i><span>Branding</span><i>✦</i><span>Receptions</span><i>✦</i><span>Websites</span><i>✦</i><span>Engagements</span><i>✦</i><span>Social Media</span><i>✦</i><span>Birthdays</span><i>✦</i><span>Meta &amp; Google Ads</span><i>✦</i><span>Corporate Meetings</span><i>✦</i><span>Lead Generation</span><i>✦</i>
+      <!-- ═══ Continue Exploring ═══ -->
+      <section class="continue" aria-labelledby="continue-title">
+        <div class="gutter continue-head">
+          <h2 id="continue-title" class="continue-title" data-reveal-text>Continue Exploring</h2>
+          <span class="continue-note">Progress shows what you’ve watched so far</span>
         </div>
-      </div>
-
-      <!-- ── About ── -->
-      <section class="section about" id="about" aria-labelledby="about-title">
-        <div class="wrap about-grid">
-          <div class="about-head">
-            <p class="eyebrow reveal">About</p>
-            <h2 id="about-title" class="section-title" data-split>A vision built on <em class="gold-text">grace</em> and growth.</h2>
-          </div>
-          <div class="about-body">
-            <p class="lead-text reveal">
-              Archana Prasad is the Managing Director of <strong>SASA Digitals</strong> and <strong>SASA Party Hall</strong>, two ventures rooted in Valasaravakkam,
-              Chennai.
-            </p>
-            <p class="reveal">
-              Each serves a different moment in life. SASA Digitals helps businesses build a brand people remember, with websites, social media and advertising that
-              is measured by real results. SASA Party Hall opens its doors to families for weddings, receptions and every celebration in between, in a setting
-              designed to feel grand and personal at once.
-            </p>
-            <p class="reveal">The next chapter, <strong>SASA Events</strong>, is on its way.</p>
-            <p class="signature reveal" aria-hidden="true">Archana Prasad</p>
-          </div>
-        </div>
-
-        <div class="wrap">
-          <dl class="stats">
-            <div class="stat reveal">
-              <dt>Ventures under SASA</dt>
-              <dd><span data-count="3">3</span></dd>
-            </div>
-            <div class="stat reveal">
-              <dt>Celebration space</dt>
-              <dd><span data-count="3800">3,800</span><small>sq. ft.</small></dd>
-            </div>
-            <div class="stat reveal">
-              <dt>Banquet hall</dt>
-              <dd><span data-count="2000">2,000</span><small>sq. ft.</small></dd>
-            </div>
-            <div class="stat reveal">
-              <dt>Home</dt>
-              <dd class="stat-word">Chennai</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <!-- ── Ventures ── -->
-      <section class="section ventures" id="ventures" aria-labelledby="ventures-title">
-        <div class="wrap">
-          <div class="section-head center">
-            <p class="eyebrow reveal">The Ventures</p>
-            <h2 id="ventures-title" class="section-title" data-split>The <em class="gold-text">SASA</em> family</h2>
-            <p class="section-intro reveal">Three names, one standard: thoughtful work, warm service and results that speak for themselves.</p>
-          </div>
-
-          <!-- SASA Digitals -->
-          <article class="venture reveal" aria-labelledby="v-digitals">
-            <div class="venture-media">
-              <span class="venture-index" aria-hidden="true">01</span>
-              <div class="plaque">
-                <img src="/media/logo-sasa-digitals.webp" width="640" height="306" alt="SASA Digitals logo" loading="lazy" />
+        <div class="rail-wrap">
+          <div class="rail gutter continue-rail" data-rail data-continue>
+            <a class="ep-card" href="#about" data-track="about" data-cursor="play">
+              <div class="ep-frame">
+                <div class="poster pal-champagne"><span class="glyph">AP</span></div>
+                <div class="ep-text">
+                  <span class="ep-kicker">Episode 01</span>
+                  <span class="ep-title">The Pilot</span>
+                  <span class="ep-meta">Meet Archana • Managing Director</span>
+                </div>
+                <span class="ep-play" aria-hidden="true">▶</span>
               </div>
-              <p class="plaque-caption">Digital solutions that grow your brand</p>
+              <span class="ep-bar"><span></span></span>
+            </a>
+            <a class="ep-card" href="#seasons" data-season="0" data-track="seasons" data-cursor="play">
+              <div class="ep-frame">
+                <div class="poster pal-plum dark"><span class="glyph">S01</span></div>
+                <div class="ep-text">
+                  <span class="ep-kicker">Episode 02</span>
+                  <span class="ep-title">SASA Digitals</span>
+                  <span class="ep-meta">Season 01 • 6 Episodes</span>
+                </div>
+                <span class="ep-play" aria-hidden="true">▶</span>
+              </div>
+              <span class="ep-bar"><span></span></span>
+            </a>
+            <a class="ep-card" href="#seasons" data-season="1" data-track="seasons" data-cursor="play">
+              <div class="ep-frame">
+                <div class="poster pal-blush"><span class="glyph">S02</span></div>
+                <div class="ep-text">
+                  <span class="ep-kicker">Episode 03</span>
+                  <span class="ep-title">SASA Party Hall</span>
+                  <span class="ep-meta">Season 02 • 3,800 sq. ft.</span>
+                </div>
+                <span class="ep-play" aria-hidden="true">▶</span>
+              </div>
+              <span class="ep-bar"><span></span></span>
+            </a>
+            <a class="ep-card" href="#seasons" data-season="2" data-track="seasons" data-cursor="play">
+              <div class="ep-frame">
+                <div class="poster pal-olive dark"><span class="glyph">S03</span></div>
+                <div class="ep-text">
+                  <span class="ep-kicker">Coming Soon</span>
+                  <span class="ep-title">SASA Events</span>
+                  <span class="ep-meta">Season 03 • In production</span>
+                </div>
+                <span class="ep-play" aria-hidden="true">▶</span>
+              </div>
+              <span class="ep-bar"><span></span></span>
+            </a>
+            <a class="ep-card" href="#occasions" data-track="occasions" data-cursor="play">
+              <div class="ep-frame">
+                <div class="poster pal-rose"><span class="glyph">8</span></div>
+                <div class="ep-text">
+                  <span class="ep-kicker">Episode 04</span>
+                  <span class="ep-title">Top Occasions</span>
+                  <span class="ep-meta">Top 8 at SASA Party Hall</span>
+                </div>
+                <span class="ep-play" aria-hidden="true">▶</span>
+              </div>
+              <span class="ep-bar"><span></span></span>
+            </a>
+            <a class="ep-card" href="#values" data-track="values" data-cursor="play">
+              <div class="ep-frame">
+                <div class="poster pal-gold"><span class="glyph">✦</span></div>
+                <div class="ep-text">
+                  <span class="ep-kicker">Episode 05</span>
+                  <span class="ep-title">The SASA Way</span>
+                  <span class="ep-meta">4 Promises</span>
+                </div>
+                <span class="ep-play" aria-hidden="true">▶</span>
+              </div>
+              <span class="ep-bar"><span></span></span>
+            </a>
+            <a class="ep-card" href="#contact" data-track="contact" data-cursor="play">
+              <div class="ep-frame">
+                <div class="poster pal-ink dark"><span class="glyph">▶</span></div>
+                <div class="ep-text">
+                  <span class="ep-kicker">Episode 06</span>
+                  <span class="ep-title">The Next Episode</span>
+                  <span class="ep-meta">Call • WhatsApp • Email</span>
+                </div>
+                <span class="ep-play" aria-hidden="true">▶</span>
+              </div>
+              <span class="ep-bar"><span></span></span>
+            </a>
+          </div>
+          <button type="button" class="rail-btn prev" data-rail-prev aria-label="Scroll left">‹</button>
+          <button type="button" class="rail-btn next" data-rail-next aria-label="Scroll right">›</button>
+        </div>
+      </section>
+
+      <!-- ═══ The Pilot ═══ -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="gutter section-heading">
+          <div>
+            <p class="kicker" data-fx="kick"><span></span>The Pilot</p>
+            <h2 id="about-title" class="display-title" data-reveal-text>Meet Archana</h2>
+          </div>
+        </div>
+
+        <div class="gutter pilot-grid">
+          <div class="pilot-card-wrap" data-fx="zoom">
+            <div class="pilot-card" data-tilt="5">
+              <div class="pilot-bg" aria-hidden="true"></div>
+              <img src="/media/archana.webp" width="900" height="1236" alt="" loading="lazy" />
+              <div class="pilot-shade" aria-hidden="true"></div>
+              <div class="pilot-caption">
+                <div>
+                  <p class="pilot-kicker">STARRING</p>
+                  <p class="pilot-name">Archana Prasad</p>
+                </div>
+                <span class="meta-badge">S01–S03</span>
+              </div>
             </div>
-            <div class="venture-body">
-              <p class="venture-tag">Digital agency</p>
-              <h3 id="v-digitals">SASA Digitals</h3>
-              <p class="venture-lead">
-                A full-service digital agency that keeps design, development and marketing under one roof, so a brand’s website, social media and advertising all
-                pull in the same direction.
-              </p>
-              <ul class="diamond-list">
-                <li>Websites and brand identity</li>
-                <li>Social media management: posts, reels and stories</li>
-                <li>Meta Ads and Google Ads campaigns</li>
-                <li>Lead generation and conversion tracking</li>
-                <li>Monthly performance and strategy reports</li>
-                <li>A free website audit to begin with</li>
+          </div>
+
+          <div class="pilot-copy">
+            <p class="pilot-quote" data-fx="up">
+              Archana Prasad is the Managing Director of SASA Digitals and SASA Party Hall, two ventures rooted in Valasaravakkam, Chennai.
+            </p>
+            <p class="pilot-body" data-fx="up">
+              Each serves a different moment in life. SASA Digitals helps businesses build a brand people remember, with websites, social media and advertising that is
+              measured by real results. SASA Party Hall opens its doors to families for weddings, receptions and every celebration in between, in a setting designed to
+              feel grand and personal at once. The next chapter, <strong>SASA Events</strong>, is on its way.
+            </p>
+            <p class="pilot-sign" data-fx="up">— Archana Prasad</p>
+
+            <dl class="facts" data-stagger>
+              <div class="fact">
+                <dt>Role</dt>
+                <dd>Managing Director</dd>
+                <dd class="sub">SASA Digitals · SASA Party Hall</dd>
+              </div>
+              <div class="fact">
+                <dt>Now showing</dt>
+                <dd><span data-count="2">2</span> ventures</dd>
+                <dd class="sub">Digital agency · Event venue</dd>
+              </div>
+              <div class="fact">
+                <dt>Celebration space</dt>
+                <dd><span data-count="3800">3,800</span> sq. ft.</dd>
+                <dd class="sub">Banquet, balcony and dining</dd>
+              </div>
+              <div class="fact">
+                <dt>Based in</dt>
+                <dd>Valasaravakkam</dd>
+                <dd class="sub">Chennai 600116</dd>
+              </div>
+            </dl>
+
+            <div class="genres" data-fx="up">
+              <p class="mini-label">Genres</p>
+              <ul>
+                <li>Branding</li>
+                <li>Digital marketing</li>
+                <li>Weddings</li>
+                <li>Celebrations</li>
+                <li>Hospitality</li>
               </ul>
-              <p class="clients"><span>Clients include</span> BISliv · Scribbles School of Design · Cozy Cove · Probridge</p>
-              <a class="text-link" href="https://www.sasadigitals.com/" target="_blank" rel="noopener">
-                Visit sasadigitals.com
-                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right" /></svg>
-              </a>
             </div>
-          </article>
+          </div>
+        </div>
+      </section>
 
-          <!-- SASA Party Hall -->
-          <article class="venture venture-flip reveal" aria-labelledby="v-hall">
-            <div class="venture-media">
-              <span class="venture-index" aria-hidden="true">02</span>
-              <div class="plaque">
-                <img src="/media/logo-sasa-party-hall.webp" width="640" height="213" alt="SASA Party Hall logo" loading="lazy" />
-              </div>
+      <!-- ═══ Seasons (the ventures) ═══ -->
+      <section class="section seasons" id="seasons" aria-labelledby="seasons-title">
+        <div class="gutter section-heading">
+          <div>
+            <p class="kicker" data-fx="kick"><span></span>3 Seasons</p>
+            <h2 id="seasons-title" class="display-title" data-reveal-text>The SASA Story</h2>
+          </div>
+          <p class="heading-aside" data-fx="up">Every venture, told as a season. Select one to see its episodes.</p>
+        </div>
+
+        <div class="rail gutter season-tabs" role="tablist" aria-label="Seasons" data-tabs>
+          <span class="season-pill" aria-hidden="true"></span>
+          <button type="button" role="tab" class="season-tab" aria-selected="true" aria-controls="season-0" id="tab-0">
+            <span class="st-num">SEASON 01</span><span class="st-name">SASA Digitals</span>
+          </button>
+          <button type="button" role="tab" class="season-tab" aria-selected="false" aria-controls="season-1" id="tab-1" tabindex="-1">
+            <span class="st-num">SEASON 02</span><span class="st-name">SASA Party Hall</span>
+          </button>
+          <button type="button" role="tab" class="season-tab" aria-selected="false" aria-controls="season-2" id="tab-2" tabindex="-1">
+            <span class="st-num">SEASON 03</span><span class="st-name">SASA Events</span>
+          </button>
+        </div>
+
+        <!-- Season 01 -->
+        <div class="season is-active" role="tabpanel" id="season-0" aria-labelledby="tab-0">
+          <div class="gutter season-head">
+            <h3 class="season-title"><span class="outline">S01</span> SASA Digitals</h3>
+            <span class="season-meta">Digital agency · 6 Episodes</span>
+          </div>
+          <p class="gutter season-synopsis">
+            A full-service digital agency that keeps design, development and marketing under one roof, so a brand’s website, social media and advertising all pull in
+            the same direction.
+          </p>
+          <div class="rail-wrap">
+            <div class="rail gutter episodes" data-rail>
+              <article class="episode">
+                <div class="episode-card" data-tilt="7">
+                  <div class="episode-poster">
+                    <div class="poster pal-plum dark"><span class="glyph glyph-ep">E1</span></div>
+                    <div class="episode-tags-top"><span>S01</span>EPISODE 1</div>
+                    <h4>Brand Identity</h4>
+                  </div>
+                  <div class="episode-body">
+                    <div class="episode-row"><span>Design</span><span class="mini-play" aria-hidden="true">▶</span></div>
+                    <p>Websites and brand identity designed to be remembered, built to work as hard as the business behind them.</p>
+                    <div class="tags"><span>Website</span><span>Branding</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="episode">
+                <div class="episode-card" data-tilt="7">
+                  <div class="episode-poster">
+                    <div class="poster pal-rose"><span class="glyph glyph-ep">E2</span></div>
+                    <div class="episode-tags-top"><span>S01</span>EPISODE 2</div>
+                    <h4>Social Stories</h4>
+                  </div>
+                  <div class="episode-body">
+                    <div class="episode-row"><span>Social media</span><span class="mini-play" aria-hidden="true">▶</span></div>
+                    <p>Social media management with posts, reels and stories that keep a brand in the conversation every week.</p>
+                    <div class="tags"><span>Posts</span><span>Reels</span><span>Stories</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="episode">
+                <div class="episode-card" data-tilt="7">
+                  <div class="episode-poster">
+                    <div class="poster pal-gold"><span class="glyph glyph-ep">E3</span></div>
+                    <div class="episode-tags-top"><span>S01</span>EPISODE 3</div>
+                    <h4>Ads That Perform</h4>
+                  </div>
+                  <div class="episode-body">
+                    <div class="episode-row"><span>Advertising</span><span class="mini-play" aria-hidden="true">▶</span></div>
+                    <p>Meta Ads and Google Ads campaigns aimed at the right audience, at the right moment.</p>
+                    <div class="tags"><span>Meta Ads</span><span>Google Ads</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="episode">
+                <div class="episode-card" data-tilt="7">
+                  <div class="episode-poster">
+                    <div class="poster pal-olive dark"><span class="glyph glyph-ep">E4</span></div>
+                    <div class="episode-tags-top"><span>S01</span>EPISODE 4</div>
+                    <h4>Leads, Tracked</h4>
+                  </div>
+                  <div class="episode-body">
+                    <div class="episode-row"><span>Growth</span><span class="mini-play" aria-hidden="true">▶</span></div>
+                    <p>Lead generation with conversion tracking, so every enquiry is counted and every rupee is accounted for.</p>
+                    <div class="tags"><span>Leads</span><span>Tracking</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="episode">
+                <div class="episode-card" data-tilt="7">
+                  <div class="episode-poster">
+                    <div class="poster pal-champagne"><span class="glyph glyph-ep">E5</span></div>
+                    <div class="episode-tags-top"><span>S01</span>EPISODE 5</div>
+                    <h4>The Monthly Report</h4>
+                  </div>
+                  <div class="episode-body">
+                    <div class="episode-row"><span>Reporting</span><span class="mini-play" aria-hidden="true">▶</span></div>
+                    <p>Monthly performance and strategy reports, so clients always know what their spend is earning.</p>
+                    <div class="tags"><span>Reports</span><span>Strategy</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="episode">
+                <div class="episode-card" data-tilt="7">
+                  <div class="episode-poster">
+                    <div class="poster pal-ink dark"><span class="glyph glyph-ep">E6</span></div>
+                    <div class="episode-tags-top"><span>S01</span>EPISODE 6</div>
+                    <h4>The Free Audit</h4>
+                  </div>
+                  <div class="episode-body">
+                    <div class="episode-row"><span>Where it begins</span><span class="mini-play" aria-hidden="true">▶</span></div>
+                    <p>Every partnership can begin with a free website audit: an honest look at what is working and what is not.</p>
+                    <div class="tags"><span>Free</span><span>Audit</span></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <button type="button" class="rail-btn prev" data-rail-prev aria-label="Scroll left">‹</button>
+            <button type="button" class="rail-btn next" data-rail-next aria-label="Scroll right">›</button>
+          </div>
+          <div class="gutter season-foot">
+            <div class="plaque" data-tilt="4">
+              <img src="/media/logo-sasa-digitals.webp" width="640" height="306" alt="SASA Digitals logo" loading="lazy" />
+            </div>
+            <div class="season-foot-copy">
+              <p class="mini-label">Clients include</p>
+              <p class="clients">BISliv · Scribbles School of Design · Cozy Cove · Probridge</p>
+              <span class="magnetic" data-magnetic>
+                <a class="btn btn-ink" href="https://www.sasadigitals.com/" target="_blank" rel="noopener" data-cursor="link">Visit sasadigitals.com <span aria-hidden="true">↗</span></a>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Season 02 -->
+        <div class="season" role="tabpanel" id="season-1" aria-labelledby="tab-1" hidden>
+          <div class="gutter season-head">
+            <h3 class="season-title"><span class="outline">S02</span> SASA Party Hall</h3>
+            <span class="season-meta">Luxury event venue · Newly opened · 6 Episodes</span>
+          </div>
+          <p class="gutter season-synopsis">
+            A premium, fully air-conditioned venue in Valasaravakkam where weddings, receptions and every cherished occasion come to life with elegance, spread across
+            3,800 sq. ft. of thoughtfully designed space.
+          </p>
+          <div class="rail-wrap">
+            <div class="rail gutter episodes" data-rail>
+              <article class="episode">
+                <div class="episode-card" data-tilt="7">
+                  <div class="episode-poster">
+                    <div class="poster pal-blush"><span class="glyph glyph-ep">E1</span></div>
+                    <div class="episode-tags-top"><span>S02</span>EPISODE 1</div>
+                    <h4>The Banquet Hall</h4>
+                  </div>
+                  <div class="episode-body">
+                    <div class="episode-row"><span>2,000 sq. ft.</span><span class="mini-play" aria-hidden="true">▶</span></div>
+                    <p>A fully air-conditioned banquet hall with themed stage decoration, ready for the biggest moments of the year.</p>
+                    <div class="tags"><span>Fully AC</span><span>Themed stage</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="episode">
+                <div class="episode-card" data-tilt="7">
+                  <div class="episode-poster">
+                    <div class="poster pal-gold"><span class="glyph glyph-ep">E2</span></div>
+                    <div class="episode-tags-top"><span>S02</span>EPISODE 2</div>
+                    <h4>The Open Balcony</h4>
+                  </div>
+                  <div class="episode-body">
+                    <div class="episode-row"><span>800 sq. ft.</span><span class="mini-play" aria-hidden="true">▶</span></div>
+                    <p>An open balcony for fresh air, photographs and the quieter conversations of a celebration.</p>
+                    <div class="tags"><span>Open air</span><span>Photos</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="episode">
+                <div class="episode-card" data-tilt="7">
+                  <div class="episode-poster">
+                    <div class="poster pal-plum dark"><span class="glyph glyph-ep">E3</span></div>
+                    <div class="episode-tags-top"><span>S02</span>EPISODE 3</div>
+                    <h4>The Dining Hall</h4>
+                  </div>
+                  <div class="episode-body">
+                    <div class="episode-row"><span>1,000 sq. ft.</span><span class="mini-play" aria-hidden="true">▶</span></div>
+                    <p>A spacious dining hall with catering support, so every guest is served with the same warmth.</p>
+                    <div class="tags"><span>Dining</span><span>Catering</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="episode">
+                <div class="episode-card" data-tilt="7">
+                  <div class="episode-poster">
+                    <div class="poster pal-rose"><span class="glyph glyph-ep">E4</span></div>
+                    <div class="episode-tags-top"><span>S02</span>EPISODE 4</div>
+                    <h4>The Bride &amp; Groom Room</h4>
+                  </div>
+                  <div class="episode-body">
+                    <div class="episode-row"><span>Private</span><span class="mini-play" aria-hidden="true">▶</span></div>
+                    <p>A private room for the couple to get ready, rest and step out for their moment.</p>
+                    <div class="tags"><span>Private</span><span>Comfort</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="episode">
+                <div class="episode-card" data-tilt="7">
+                  <div class="episode-poster">
+                    <div class="poster pal-olive dark"><span class="glyph glyph-ep">E5</span></div>
+                    <div class="episode-tags-top"><span>S02</span>EPISODE 5</div>
+                    <h4>Sound &amp; Security</h4>
+                  </div>
+                  <div class="episode-body">
+                    <div class="episode-row"><span>Peace of mind</span><span class="mini-play" aria-hidden="true">▶</span></div>
+                    <p>A premium sound system for the music and speeches, with CCTV and security looking after everyone.</p>
+                    <div class="tags"><span>Sound</span><span>CCTV</span><span>Security</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="episode">
+                <div class="episode-card" data-tilt="7">
+                  <div class="episode-poster">
+                    <div class="poster pal-champagne"><span class="glyph glyph-ep">E6</span></div>
+                    <div class="episode-tags-top"><span>S02</span>EPISODE 6</div>
+                    <h4>Event Management</h4>
+                  </div>
+                  <div class="episode-body">
+                    <div class="episode-row"><span>Start to finish</span><span class="mini-play" aria-hidden="true">▶</span></div>
+                    <p>Event management support to plan the day and run it smoothly, so the family can simply enjoy it.</p>
+                    <div class="tags"><span>Planning</span><span>Support</span></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <button type="button" class="rail-btn prev" data-rail-prev aria-label="Scroll left">‹</button>
+            <button type="button" class="rail-btn next" data-rail-next aria-label="Scroll right">›</button>
+          </div>
+          <div class="gutter season-foot">
+            <div class="plaque" data-tilt="4">
+              <img src="/media/logo-sasa-party-hall.webp" width="640" height="213" alt="SASA Party Hall logo" loading="lazy" />
+            </div>
+            <div class="season-foot-copy">
+              <p class="mini-label">The space</p>
               <div class="space-grid">
                 <div><strong data-count="2000">2,000</strong><span>sq. ft. banquet hall</span></div>
                 <div><strong data-count="800">800</strong><span>sq. ft. open balcony</span></div>
                 <div><strong data-count="1000">1,000</strong><span>sq. ft. dining hall</span></div>
               </div>
+              <span class="magnetic" data-magnetic>
+                <a class="btn btn-ink" href="https://www.sasapartyhall.com/" target="_blank" rel="noopener" data-cursor="link">Visit sasapartyhall.com <span aria-hidden="true">↗</span></a>
+              </span>
             </div>
-            <div class="venture-body">
-              <p class="venture-tag">Luxury event venue · Newly opened</p>
-              <h3 id="v-hall">SASA Party Hall</h3>
-              <p class="venture-lead">
-                A premium, fully air-conditioned venue in Valasaravakkam where weddings, receptions and every cherished occasion come to life with elegance, spread
-                across 3,800 sq. ft. of thoughtfully designed space.
-              </p>
-              <ul class="diamond-list two-col">
-                <li>Fully air-conditioned</li>
-                <li>Spacious dining hall</li>
-                <li>Themed stage decoration</li>
-                <li>Private bride &amp; groom room</li>
-                <li>Premium sound system</li>
-                <li>CCTV and security</li>
-                <li>Catering support</li>
-                <li>Event management</li>
-              </ul>
-              <ul class="occasions" aria-label="Occasions hosted">
-                <li>Weddings</li>
-                <li>Receptions</li>
-                <li>Engagements</li>
-                <li>Birthdays</li>
-                <li>Baby showers</li>
-                <li>Naming ceremonies</li>
-                <li>Anniversaries</li>
-                <li>Corporate meetings</li>
-              </ul>
-              <a class="text-link" href="https://www.sasapartyhall.com/" target="_blank" rel="noopener">
-                Visit sasapartyhall.com
-                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right" /></svg>
-              </a>
-            </div>
-          </article>
+          </div>
+        </div>
 
-          <!-- SASA Events -->
-          <article class="soon reveal" aria-labelledby="v-events">
-            <div class="soon-shine" aria-hidden="true"></div>
-            <span class="venture-index" aria-hidden="true">03</span>
-            <p class="venture-tag">Coming soon</p>
-            <h3 id="v-events"><span class="gold-text">SASA</span> <em>Events</em></h3>
-            <p>The newest chapter of the SASA family is being prepared with the same care. Call or WhatsApp to be among the first to hear when it opens.</p>
-            <span class="soon-badge"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
-          </article>
+        <!-- Season 03 -->
+        <div class="season" role="tabpanel" id="season-2" aria-labelledby="tab-2" hidden>
+          <div class="gutter season-head">
+            <h3 class="season-title"><span class="outline">S03</span> SASA Events</h3>
+            <span class="season-meta">Coming soon · In production</span>
+          </div>
+          <div class="gutter">
+            <div class="soon" data-tilt="3">
+              <div class="soon-shine" aria-hidden="true"></div>
+              <span class="soon-glyph" aria-hidden="true">S03</span>
+              <p class="kicker center"><span></span>Coming Soon<span></span></p>
+              <p class="soon-title">SASA <em>Events</em></p>
+              <p class="soon-copy">The newest chapter of the SASA family is being prepared with the same care. Call or WhatsApp to be among the first to hear when it opens.</p>
+              <span class="soon-badge"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+              <span class="magnetic" data-magnetic>
+                <a class="btn btn-ink" href="https://wa.me/916382647949?text=Hello%20Archana%20ma%E2%80%99am%2C%20please%20let%20me%20know%20when%20SASA%20Events%20launches." target="_blank" rel="noopener" data-cursor="play">
+                  <span class="btn-glyph" aria-hidden="true">🔔</span> Remind me on WhatsApp
+                </a>
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- ── Values ── -->
-      <section class="section values" id="values" aria-labelledby="values-title">
-        <div class="wrap">
-          <div class="section-head center">
-            <p class="eyebrow reveal">The SASA Way</p>
-            <h2 id="values-title" class="section-title" data-split>What every guest and client <em class="gold-text">can expect</em></h2>
+      <!-- ═══ Top 8 occasions ═══ -->
+      <section class="section occasions" id="occasions" aria-labelledby="occasions-title">
+        <div class="gutter section-heading">
+          <div>
+            <p class="kicker" data-fx="kick"><span></span>Hosted at SASA Party Hall</p>
+            <h2 id="occasions-title" class="display-title" data-reveal-text>Top 8 Occasions</h2>
           </div>
-          <ol class="value-grid">
-            <li class="value reveal">
-              <span class="value-num">I</span>
-              <h3>Elegance in every detail</h3>
-              <p>From a stage setting to a landing page, the finish matters. Every piece of work is shaped to look and feel beautiful.</p>
-            </li>
-            <li class="value reveal">
-              <span class="value-num">II</span>
-              <h3>Results you can measure</h3>
-              <p>Every campaign is tracked and reported, so clients always know what their spend is earning.</p>
-            </li>
-            <li class="value reveal">
-              <span class="value-num">III</span>
-              <h3>Warm, personal care</h3>
-              <p>A family celebration or a growing business deserves attention, not a ticket number. People are looked after personally.</p>
-            </li>
-            <li class="value reveal">
-              <span class="value-num">IV</span>
-              <h3>Honest partnership</h3>
-              <p>Clear packages, clear communication and a team that stays with you from the first conversation to the final moment.</p>
-            </li>
+          <p class="heading-aside" data-fx="up">From the first ceremony to the grandest reception, these are the moments the hall was made for.</p>
+        </div>
+        <div class="rail-wrap">
+          <ol class="rail gutter top-rail" data-rail>
+            <li class="top-item"><span class="top-num" aria-hidden="true">1</span><div class="top-poster poster pal-blush" data-tilt="6"><span class="top-orn" aria-hidden="true">W</span><span class="top-label">Most loved</span><span class="top-name">Weddings</span></div></li>
+            <li class="top-item"><span class="top-num" aria-hidden="true">2</span><div class="top-poster poster pal-plum dark" data-tilt="6"><span class="top-orn" aria-hidden="true">R</span><span class="top-label">Evenings</span><span class="top-name">Receptions</span></div></li>
+            <li class="top-item"><span class="top-num" aria-hidden="true">3</span><div class="top-poster poster pal-gold" data-tilt="6"><span class="top-orn" aria-hidden="true">E</span><span class="top-label">The promise</span><span class="top-name">Engagements</span></div></li>
+            <li class="top-item"><span class="top-num" aria-hidden="true">4</span><div class="top-poster poster pal-rose" data-tilt="6"><span class="top-orn" aria-hidden="true">B</span><span class="top-label">Every age</span><span class="top-name">Birthdays</span></div></li>
+            <li class="top-item"><span class="top-num" aria-hidden="true">5</span><div class="top-poster poster pal-champagne" data-tilt="6"><span class="top-orn" aria-hidden="true">B</span><span class="top-label">Welcoming</span><span class="top-name">Baby Showers</span></div></li>
+            <li class="top-item"><span class="top-num" aria-hidden="true">6</span><div class="top-poster poster pal-olive dark" data-tilt="6"><span class="top-orn" aria-hidden="true">N</span><span class="top-label">Tradition</span><span class="top-name">Naming Ceremonies</span></div></li>
+            <li class="top-item"><span class="top-num" aria-hidden="true">7</span><div class="top-poster poster pal-blush" data-tilt="6"><span class="top-orn" aria-hidden="true">A</span><span class="top-label">Years together</span><span class="top-name">Anniversaries</span></div></li>
+            <li class="top-item"><span class="top-num" aria-hidden="true">8</span><div class="top-poster poster pal-ink dark" data-tilt="6"><span class="top-orn" aria-hidden="true">C</span><span class="top-label">Business</span><span class="top-name">Corporate Meetings</span></div></li>
           </ol>
+          <button type="button" class="rail-btn prev" data-rail-prev aria-label="Scroll left">‹</button>
+          <button type="button" class="rail-btn next" data-rail-next aria-label="Scroll right">›</button>
         </div>
       </section>
 
-      <!-- ── Statement ── -->
-      <section class="statement-band" aria-label="What SASA stands for">
-        <div class="wrap">
-          <span class="statement-mark" aria-hidden="true">✦</span>
-          <p class="statement" data-split>Every brand deserves to be <em class="gold-text">seen.</em> Every celebration deserves to be <em class="gold-text">remembered.</em></p>
-        </div>
-      </section>
-
-      <!-- ── Contact ── -->
-      <section class="section contact" id="contact" aria-labelledby="contact-title">
-        <div class="wrap contact-card reveal">
-          <div class="contact-intro">
-            <p class="eyebrow">Contact</p>
-            <h2 id="contact-title" class="section-title">Let’s create something <em class="gold-text">beautiful.</em></h2>
-            <p>For a new website, a campaign that performs, or the celebration your family will talk about for years, reach out directly.</p>
-            <a class="btn btn-gold" href="https://wa.me/916382647949?text=Hello%20Archana%20ma%E2%80%99am%2C%20I%20would%20like%20to%20connect%20with%20you." target="_blank" rel="noopener">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp" /></svg>
-              <span>Message on WhatsApp</span>
-            </a>
+      <!-- ═══ The SASA Way ═══ -->
+      <section class="section values" id="values" aria-labelledby="values-title">
+        <div class="gutter section-heading">
+          <div>
+            <p class="kicker" data-fx="kick"><span></span>The SASA Way</p>
+            <h2 id="values-title" class="display-title" data-reveal-text>What Every Guest Can Expect</h2>
           </div>
-          <ul class="contact-list">
-            <li>
-              <a href="tel:+916382647949">
-                <span class="contact-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone" /></svg></span>
-                <span><small>Call</small>63826 47949</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://wa.me/916382647949?text=Hello%20Archana%20ma%E2%80%99am%2C%20I%20would%20like%20to%20connect%20with%20you." target="_blank" rel="noopener">
-                <span class="contact-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp" /></svg></span>
-                <span><small>WhatsApp</small>63826 47949</span>
-              </a>
-            </li>
-            <li>
-              <a href="mailto:sasapartyhallofficial@gmail.com">
-                <span class="contact-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail" /></svg></span>
-                <span><small>Email</small><span class="break">sasapartyhallofficial@gmail.com</span></span>
-              </a>
-            </li>
-            <li>
-              <a href="https://maps.google.com/?q=SASA+Party+Hall+Valasaravakkam+Chennai" target="_blank" rel="noopener">
-                <span class="contact-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin" /></svg></span>
-                <span><small>Visit</small>Valasaravakkam, Chennai 600116</span>
-              </a>
-            </li>
-          </ul>
         </div>
+        <ol class="gutter value-grid" data-stagger>
+          <li class="value" data-tilt="6">
+            <span class="value-num outline">I</span>
+            <h3>Elegance in every detail</h3>
+            <p>From a stage setting to a landing page, the finish matters. Every piece of work is shaped to look and feel beautiful.</p>
+          </li>
+          <li class="value" data-tilt="6">
+            <span class="value-num outline">II</span>
+            <h3>Results you can measure</h3>
+            <p>Every campaign is tracked and reported, so clients always know what their spend is earning.</p>
+          </li>
+          <li class="value" data-tilt="6">
+            <span class="value-num outline">III</span>
+            <h3>Warm, personal care</h3>
+            <p>A family celebration or a growing business deserves attention, not a ticket number. People are looked after personally.</p>
+          </li>
+          <li class="value" data-tilt="6">
+            <span class="value-num outline">IV</span>
+            <h3>Honest partnership</h3>
+            <p>Clear packages, clear communication and a team that stays with you from the first conversation to the final moment.</p>
+          </li>
+        </ol>
+
+        <div class="gutter statement-wrap">
+          <p class="statement" data-reveal-text>Every brand deserves to be <em>seen.</em> Every celebration deserves to be <em>remembered.</em></p>
+        </div>
+      </section>
+
+      <!-- ═══ To be continued… ═══ -->
+      <section class="finale" id="contact" aria-labelledby="contact-title" data-finale>
+        <div class="finale-glow" aria-hidden="true"></div>
+        <canvas class="particles" data-particles="36" aria-hidden="true"></canvas>
+        <p class="finale-kicker" data-fx="fade">The Next Episode</p>
+        <h2 id="contact-title" class="finale-title" data-finale-title>TO BE CONTINUED…</h2>
+
+        <div class="finale-name" data-fx="up">
+          <p class="fn-name">ARCHANA PRASAD</p>
+          <p class="fn-role">MANAGING DIRECTOR · SASA</p>
+        </div>
+
+        <div class="finale-ctas" data-stagger>
+          <span class="magnetic" data-magnetic>
+            <a class="pill pill-primary" href="https://wa.me/916382647949?text=Hello%20Archana%20ma%E2%80%99am%2C%20I%20would%20like%20to%20connect%20with%20you." target="_blank" rel="noopener" data-cursor="play"><span aria-hidden="true">▶</span> LET’S TALK</a>
+          </span>
+          <span class="magnetic" data-magnetic>
+            <a class="pill" href="tel:+916382647949" data-cursor="link">CALL <span aria-hidden="true">↗</span></a>
+          </span>
+          <span class="magnetic" data-magnetic>
+            <a class="pill" href="mailto:sasapartyhallofficial@gmail.com" data-cursor="link">EMAIL <span aria-hidden="true">↗</span></a>
+          </span>
+          <span class="magnetic" data-magnetic>
+            <a class="pill" href="https://maps.google.com/?q=SASA+Party+Hall+Valasaravakkam+Chennai" target="_blank" rel="noopener" data-cursor="link">VISIT <span aria-hidden="true">↗</span></a>
+          </span>
+        </div>
+
+        <ul class="finale-details" data-fx="up">
+          <li><a href="tel:+916382647949">63826 47949</a></li>
+          <li><a href="mailto:sasapartyhallofficial@gmail.com">sasapartyhallofficial@gmail.com</a></li>
+          <li>Valasaravakkam, Chennai 600116</li>
+        </ul>
+
+        <div class="finale-links">
+          <a href="#top" data-watch-again>↺ WATCH AGAIN</a>
+          <button type="button" data-replay-opening>▶ REPLAY OPENING</button>
+        </div>
+
+        <footer class="site-footer">
+          <p class="series-mark small"><span class="sm-badge" aria-hidden="true">S</span> A SASA ORIGINAL</p>
+          <p class="footer-links">
+            <a href="https://www.sasadigitals.com/" target="_blank" rel="noopener">SASA Digitals</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.sasapartyhall.com/" target="_blank" rel="noopener">SASA Party Hall</a>
+            <span aria-hidden="true">·</span>
+            <span>SASA Events, soon</span>
+          </p>
+          <p class="footer-copy">© <span data-year>2026</span> Archana Prasad. All rights reserved.</p>
+        </footer>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <div class="footer-brand">
-          <span class="monogram" aria-hidden="true">AP</span>
-          <div>
-            <p class="footer-name">Archana Prasad</p>
-            <p>Managing Director · SASA</p>
-          </div>
-        </div>
-        <ul class="footer-links">
-          <li><a href="https://www.sasadigitals.com/" target="_blank" rel="noopener">SASA Digitals</a></li>
-          <li><a href="https://www.sasapartyhall.com/" target="_blank" rel="noopener">SASA Party Hall</a></li>
-          <li><span>SASA Events · Soon</span></li>
-        </ul>
-        <p class="footer-copy">© <span data-year>2026</span> Archana Prasad. All rights reserved.</p>
+    <!-- ═══ ▶ Play Intro: a short highlight reel ═══ -->
+    <div class="reel" role="dialog" aria-modal="true" aria-label="Highlight reel" hidden>
+      <div class="reel-bg" aria-hidden="true"></div>
+      <img class="reel-portrait" src="/media/archana.webp" width="900" height="1236" alt="" aria-hidden="true" />
+      <div class="reel-bars" aria-hidden="true"></div>
+      <button type="button" class="reel-zone reel-zone-prev" data-reel-prev aria-label="Previous slide"></button>
+      <button type="button" class="reel-zone reel-zone-next" data-reel-next aria-label="Next slide"></button>
+      <div class="gutter reel-stage" aria-live="polite"></div>
+      <div class="reel-controls">
+        <button type="button" data-reel-prev aria-label="Previous">←</button>
+        <button type="button" data-reel-pause aria-label="Pause">❚❚</button>
+        <button type="button" data-reel-next aria-label="Next">→</button>
       </div>
-    </footer>
+      <button type="button" class="reel-close" data-reel-close aria-label="Close" data-cursor="close">✕</button>
+    </div>
 
     <a class="wa-float" href="https://wa.me/916382647949?text=Hello%20Archana%20ma%E2%80%99am%2C%20I%20would%20like%20to%20connect%20with%20you." target="_blank" rel="noopener" aria-label="Chat on WhatsApp (63826 47949)">
       <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp" /></svg>
     </a>
 
-    <!-- icons -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></symbol>
       <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7s1.8 2.8 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z" /></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></g></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></g></symbol>
-      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9" /></symbol>
-      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-6-6 6 6 6-6" /></symbol>
     </svg>
 
     <script src="/main.js" defer></script>
