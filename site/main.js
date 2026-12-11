@@ -399,6 +399,163 @@
     finaleTitle.style.opacity = clamp((p - 0.1) / 0.8).toFixed(3);
   };
 
+  /* ═══ Extra motion ═══ */
+
+  // scroll progress bar
+  const progressBar = $('[data-progress]');
+  const paintScrollBar = () => {
+    if (!progressBar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.transform = `scaleX(${max > 0 ? clamp(window.scrollY / max).toFixed(4) : 0})`;
+  };
+
+  // ribbons: an endless loop whose speed and direction follow the scroll
+  const ribbons = [];
+  $$('[data-ribbon]').forEach((rb) => {
+    const track = $('.ribbon-track', rb);
+    const group = $('.ribbon-group', rb);
+    if (!track || !group) return;
+    const items = [...group.children].map((n) => n.cloneNode(true));
+    let guard = 0;
+    while (group.scrollWidth < window.innerWidth * 1.2 && guard++ < 6) items.forEach((n) => group.appendChild(n.cloneNode(true)));
+    track.appendChild(group.cloneNode(true));
+    if (reduced) return;
+    const dir = rb.hasAttribute('data-reverse') ? -1 : 1;
+    const anim = track.animate(
+      dir > 0
+        ? [{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }]
+        : [{ transform: 'translateX(-50%)' }, { transform: 'translateX(0)' }],
+      // a very long finite loop started in the middle, so it can also run backwards
+      { duration: (group.scrollWidth / 70) * 1000, iterations: 200000 },
+    );
+    anim.pause();
+    anim.currentTime = ((group.scrollWidth / 70) * 1000) * 100000;
+    const r = { anim, rate: 1, visible: false };
+    ribbons.push(r);
+    new IntersectionObserver(([e]) => {
+      r.visible = e.isIntersecting;
+      rb.classList.toggle('live', r.visible);
+      if (r.visible) anim.play();
+      else anim.pause();
+    }).observe(rb);
+  });
+  let ribbonY = window.scrollY;
+  let ribbonBoost = 0;
+  let ribbonDir = 1;
+  let ribbonRaf = 0;
+  const ribbonFrame = () => {
+    ribbonBoost *= 0.92;
+    const target = ribbonDir * (1 + ribbonBoost);
+    let moving = false;
+    ribbons.forEach((r) => {
+      if (!r.visible) return;
+      r.rate += (target - r.rate) * 0.12;
+      if (Math.abs(target - r.rate) > 0.01 || ribbonBoost > 0.02) moving = true;
+      r.anim.playbackRate = r.rate;
+    });
+    ribbonRaf = moving ? requestAnimationFrame(ribbonFrame) : 0;
+  };
+  const kickRibbons = () => {
+    const y = window.scrollY;
+    const dy = y - ribbonY;
+    ribbonY = y;
+    if (!ribbons.length || !dy) return;
+    ribbonDir = dy > 0 ? 1 : -1;
+    ribbonBoost = Math.min(5, ribbonBoost + Math.abs(dy) / 30);
+    if (!ribbonRaf) ribbonRaf = requestAnimationFrame(ribbonFrame);
+  };
+
+  // photos open like a curtain, then drift slowly while on screen
+  const wipeGroups = [
+    ['.top-rail', '.top-poster > img'],
+    ['.episodes', '.episode-poster > .poster.photo > img'],
+    ['[data-continue]', '.ep-frame > .poster > img:not(.poster-cutout):not(.poster-brand)'],
+  ];
+  const wipes = [];
+  wipeGroups.forEach(([rail, sel]) => {
+    $$(rail).forEach((r) => {
+      $$(sel, r).forEach((img, i) => {
+        img.classList.add('wipe');
+        if (!img.closest('.soft')) img.classList.add('drift');
+        img.style.setProperty('--wd', `${Math.min(i, 6) * 0.09}s`);
+        wipes.push(img);
+      });
+    });
+  });
+  if (!reduced) {
+    const wio = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          // watch the frame: a fully clipped photo never counts as visible
+          const img = e.target.querySelector(':scope > img.wipe');
+          if (!img) return;
+          if (e.isIntersecting) img.classList.add('in', 'on-screen');
+          else img.classList.remove('on-screen');
+        });
+      },
+      { threshold: 0.2 },
+    );
+    wipes.forEach((w) => wio.observe(w.parentElement));
+  } else wipes.forEach((w) => w.classList.add('in'));
+
+  // continue cards catch the light one after another
+  $$('.ep-frame > .poster').forEach((p, i) => p.style.setProperty('--sd', `${i * 0.9}s`));
+
+  // Top 8 numbers fill with gold in turn
+  const nio = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        nio.unobserve(e.target);
+      });
+    },
+    { threshold: 0.4 },
+  );
+  $$('.top-num').forEach((n, i) => {
+    n.style.setProperty('--nd', `${(i % 4) * 0.12 + 0.2}s`);
+    nio.observe(n);
+  });
+
+  // a trail of gold sparkles behind the pointer
+  if (fine && !reduced) {
+    const pool = Array.from({ length: 22 }, () => {
+      const sp = document.createElement('span');
+      sp.className = 'spark';
+      sp.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(sp);
+      return sp;
+    });
+    let next = 0;
+    let lastT = 0;
+    let lx = 0;
+    let ly = 0;
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        const now = performance.now();
+        if (now - lastT < 32 || Math.hypot(e.clientX - lx, e.clientY - ly) < 12) return;
+        if (root.classList.contains('op-lock') || root.classList.contains('reel-lock')) return;
+        lastT = now;
+        lx = e.clientX;
+        ly = e.clientY;
+        const sp = pool[next];
+        next = (next + 1) % pool.length;
+        const dx = (Math.random() - 0.5) * 40;
+        const dy = 18 + Math.random() * 30;
+        const sc = 0.6 + Math.random() * 0.9;
+        sp.animate(
+          [
+            { transform: `translate(${lx}px, ${ly}px) scale(${sc}) rotate(0deg)`, opacity: 1 },
+            { transform: `translate(${lx + dx}px, ${ly + dy}px) scale(0) rotate(160deg)`, opacity: 0 },
+          ],
+          { duration: 650 + Math.random() * 450, easing: 'cubic-bezier(.2,.7,.3,1)' },
+        );
+      },
+      { passive: true },
+    );
+  }
+
   /* ═══ One scroll loop ═══ */
   let ticking = false;
   const onScroll = () => {
@@ -410,6 +567,8 @@
     lastY = y;
     measureProgress();
     paintFinale();
+    paintScrollBar();
+    kickRibbons();
     if (heroVisible && !heroRaf) heroRaf = requestAnimationFrame(heroFrame);
   };
   window.addEventListener(

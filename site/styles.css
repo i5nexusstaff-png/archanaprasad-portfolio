@@ -3045,7 +3045,264 @@ html.reel-lock .wa-float {
 }
 
 /* ═══ Reduced motion ═══ */
+/* ═══════════ Extra motion ═══════════ */
+
+/* scroll progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 3px;
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  background: var(--btn-grad);
+  box-shadow: 0 0 12px rgba(217, 179, 106, 0.8);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ribbons */
+.ribbon {
+  position: relative;
+  overflow: hidden;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(251, 246, 239, 0), rgba(255, 255, 255, 0.6) 50%, rgba(251, 246, 239, 0));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.ribbon-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.ribbon span,
+.ribbon i {
+  font-family: var(--display);
+  font-style: normal;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.ribbon span {
+  padding: 0 1.4rem;
+  color: var(--ink);
+  transition: transform 0.3s var(--ease);
+}
+.ribbon span.o {
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--gold-deep);
+}
+.ribbon i {
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  color: var(--gold);
+  display: inline-block;
+}
+.ribbon.live i {
+  animation: spin-star 6s linear infinite;
+}
+@keyframes spin-star {
+  to { transform: rotate(360deg); }
+}
+.ribbons-cross {
+  position: relative;
+  padding: 3.5rem 0 2rem;
+  overflow: hidden;
+}
+.ribbons-cross .ribbon {
+  border: 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+  width: 110%;
+  margin-left: -5%;
+  padding: 0.9rem 0;
+}
+.ribbon-gold {
+  background: var(--btn-grad);
+  transform: rotate(-2.5deg);
+  box-shadow: 0 20px 40px -24px rgba(138, 101, 38, 0.8);
+  z-index: 2;
+}
+.ribbon-gold span,
+.ribbon-gold span.o {
+  color: var(--ink);
+  -webkit-text-stroke: 0;
+}
+.ribbon-gold span.o {
+  font-family: var(--serif);
+  font-style: italic;
+  text-transform: none;
+}
+.ribbon-gold i {
+  color: var(--ink);
+}
+.ribbon-ink {
+  background: var(--ink);
+  transform: rotate(2deg);
+  margin-top: -1.4rem;
+}
+.ribbon-ink span {
+  color: var(--bg);
+}
+.ribbon-ink span.o {
+  -webkit-text-stroke-color: var(--gold-light);
+}
+.ribbon-ink i {
+  color: var(--gold-light);
+}
+.ribbons-cross .ribbon span,
+.ribbons-cross .ribbon i {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+}
+.ribbons-cross .ribbon i {
+  font-size: clamp(0.9rem, 1.4vw, 1.2rem);
+}
+
+/* cinematic photo reveal, then a slow drift */
+html.js .wipe {
+  clip-path: inset(100% 0 0 0);
+  scale: 1.25;
+  transition: clip-path 1.15s cubic-bezier(0.77, 0, 0.18, 1) var(--wd, 0s), scale 1.8s var(--ease) var(--wd, 0s);
+}
+html.js .wipe.in {
+  clip-path: inset(0 0 0 0);
+  scale: 1;
+}
+.wipe.in.drift.on-screen {
+  animation: drift 18s ease-in-out calc(var(--wd, 0s) + 1.2s) infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1.02); }
+  to { transform: translate(-2.2%, -1.6%) scale(1.09); }
+}
+
+/* logos float, cards catch the light */
+.poster > img.poster-brand {
+  animation: logo-float 5.5s ease-in-out infinite;
+}
+@keyframes logo-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+.ep-frame > .poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.5) 50%, transparent 62%);
+  transform: translateX(-130%);
+  animation: card-shine 7s ease-in-out var(--sd, 0s) infinite;
+  pointer-events: none;
+}
+@keyframes card-shine {
+  0%, 72% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+/* gold buttons catch the light */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: card-shine 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Top 8 numbers fill with gold as they arrive */
+.top-num {
+  background: linear-gradient(0deg, rgba(138, 101, 38, 0.55), rgba(217, 179, 106, 0.45) 55%, rgba(243, 223, 174, 0.35));
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html.js .top-num {
+  transition: background-size 1.3s var(--ease) var(--nd, 0s), -webkit-text-stroke-color 0.4s, color 0.4s;
+}
+.top-num.in,
+html:not(.js) .top-num {
+  background-size: 100% 100%;
+}
+
+/* headings get a gold rule that draws in */
+.display-title[data-reveal-text]::after {
+  content: '';
+  display: block;
+  width: 3.4rem;
+  height: 3px;
+  margin-top: 1rem;
+  border-radius: 2px;
+  background: var(--gold-grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s var(--ease) 0.55s;
+}
+.display-title[data-reveal-text].in::after {
+  transform: scaleX(1);
+}
+
+/* cursor sparkles */
+.spark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: radial-gradient(circle, #fff6dc 0%, #e9cf96 45%, #b08a45 100%);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  pointer-events: none;
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html.js .wipe,
+  html.js .wipe.in {
+    clip-path: none;
+    scale: none;
+    transition: none;
+    animation: none !important;
+  }
+  .ribbon i,
+  .poster > img.poster-brand,
+  .ep-frame > .poster::after,
+  .btn-gold::after {
+    animation: none !important;
+  }
+  .ep-frame > .poster::after,
+  .btn-gold::after {
+    display: none;
+  }
+  .top-num {
+    background-size: 100% 100% !important;
+    transition: none !important;
+  }
+  .display-title[data-reveal-text]::after {
+    transform: none;
+    transition: none;
+  }
   html {
     scroll-behavior: auto;
   }
