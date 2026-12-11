@@ -1534,6 +1534,316 @@ html.js [data-stagger].in > * {
   color: var(--bg);
 }
 
+/* ═══ The SASA Group: structure chart ═══ */
+.group-tree {
+  position: relative;
+  max-width: 68rem;
+  margin: 0 auto;
+}
+.gt-root {
+  display: flex;
+  justify-content: center;
+}
+.gt-root-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1.6rem 0.6rem 0.6rem;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 24px 50px -30px rgba(90, 50, 30, 0.6);
+}
+.gt-avatar {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #f8e3e7, #e7c6a6);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--gold);
+}
+.gt-avatar img {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 150%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+}
+.gt-root-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.gt-root-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.gt-root-name {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.gt-root-role {
+  font-size: 12px;
+  color: var(--muted);
+}
+.gt-stem {
+  display: block;
+  width: 2px;
+  height: 2.5rem;
+  margin: 0 auto;
+  background: linear-gradient(180deg, var(--gold), var(--gold-light));
+  transform-origin: top;
+}
+.gt-branches {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  padding-top: 1.75rem;
+}
+.gt-branches::before {
+  content: none;
+}
+.gt-node {
+  position: relative;
+}
+.gt-node::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -1.75rem;
+  width: 2px;
+  height: 1.75rem;
+  margin-left: -1px;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold));
+  transform-origin: top;
+}
+.gt-node::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(176, 138, 69, 0.18);
+  z-index: 2;
+}
+.gt-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 1.5rem 1.5rem 1.4rem;
+  border-radius: 1rem;
+  text-align: center;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 30px 60px -42px rgba(90, 50, 30, 0.6);
+  transition: box-shadow 0.5s;
+}
+a.gt-card:hover,
+a.gt-card:focus-visible {
+  box-shadow: 0 0 0 1px var(--gold), 0 36px 70px -36px rgba(90, 50, 30, 0.65);
+}
+.gt-logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 7.5rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(160deg, #ffffff, #f7efe3);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.gt-logo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(217, 179, 106, 0.28) 50%, transparent 65%);
+  transform: translateX(-100%);
+  transition: transform 0.9s var(--ease);
+  pointer-events: none;
+}
+.gt-card:hover .gt-logo::after {
+  transform: translateX(100%);
+}
+.gt-logo img {
+  width: auto;
+  max-width: 88%;
+  max-height: 5.2rem;
+  mix-blend-mode: multiply;
+  transition: transform 0.6s var(--ease);
+}
+a.gt-card:hover .gt-logo img {
+  transform: scale(1.06);
+}
+.gt-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(37, 160, 90, 0.1);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1f7a48;
+}
+.gt-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.gt-status.is-soon {
+  background: rgba(176, 138, 69, 0.12);
+  color: var(--gold-deep);
+}
+.gt-status.is-soon i {
+  animation: pulse 1.8s infinite;
+}
+.gt-name {
+  margin-top: 0.7rem;
+  font-family: var(--display);
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.gt-desc {
+  margin-top: 0.4rem;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.gt-visit {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.gt-visit.muted {
+  color: var(--faint);
+}
+.gt-soon {
+  background: linear-gradient(160deg, var(--surface), #fbf3e6);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 30px 60px -42px rgba(90, 50, 30, 0.6);
+}
+.gt-soon .gt-logo {
+  background: radial-gradient(70% 90% at 50% 0%, rgba(217, 179, 106, 0.25), transparent 70%), linear-gradient(160deg, #2a1820, #45283a);
+  box-shadow: inset 0 0 0 1px rgba(233, 207, 150, 0.35);
+}
+.ev-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.85;
+}
+.ev-sasa {
+  font-family: var(--display);
+  font-size: 3.4rem;
+  letter-spacing: 0.06em;
+  background: linear-gradient(100deg, #b08a45 0%, #f3dfae 45%, #c9a25a 60%, #9c7633 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ev-sub {
+  margin-top: 0.3rem;
+  padding: 0.15rem 0.7rem;
+  border-top: 1px solid rgba(233, 207, 150, 0.5);
+  border-bottom: 1px solid rgba(233, 207, 150, 0.5);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5em;
+  padding-right: 0.2em;
+  color: var(--gold-light);
+}
+
+/* lines draw in: stem, then the branch, then each drop, then the cards */
+html.js .group-tree .gt-stem {
+  transform: scaleY(0);
+  transition: transform 0.6s var(--ease) 0.25s;
+}
+html.js .group-tree .gt-branches::before {
+  transform: scaleX(0);
+  transition: transform 0.7s var(--ease) 0.75s;
+}
+html.js .group-tree .gt-node::before {
+  transform: scaleY(0);
+  transition: transform 0.45s var(--ease) 1.3s;
+}
+html.js .group-tree .gt-node::after {
+  transform: scale(0);
+  transition: transform 0.4s var(--ease) 1.2s;
+}
+html.js .group-tree.in .gt-stem,
+html.js .group-tree.in .gt-node::before {
+  transform: none;
+}
+html.js .group-tree.in .gt-branches::before {
+  transform: none;
+}
+html.js .group-tree.in .gt-node::after {
+  transform: scale(1);
+}
+html.js .group-tree [data-stagger] > * {
+  transition-delay: calc(var(--i, 0) * 0.14s + 1.25s);
+}
+html.js .group-tree .gt-root {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+html.js .group-tree.in .gt-root {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 768px) {
+  .gt-stem {
+    height: 3rem;
+  }
+  .gt-branches {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding-top: 3rem;
+  }
+  .gt-branches::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(100% / 6);
+    right: calc(100% / 6);
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  .gt-node::before {
+    top: -3rem;
+    height: 3rem;
+  }
+  .gt-node::after {
+    top: -3rem;
+    margin-top: -4.5px;
+  }
+}
+
 /* ═══ Seasons ═══ */
 .season-tabs {
   position: relative;
@@ -2608,10 +2918,13 @@ html.reel-lock .wa-float {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .nav {
     display: flex;
   }
+}
+
+@media (min-width: 1024px) {
   .hero-portrait {
     top: 5rem;
     bottom: 0;
@@ -2721,6 +3034,15 @@ html.reel-lock .wa-float {
     transform: none !important;
     filter: none !important;
     clip-path: none !important;
+    transition: none !important;
+  }
+  html.js .group-tree .gt-stem,
+  html.js .group-tree .gt-branches::before,
+  html.js .group-tree .gt-node::before,
+  html.js .group-tree .gt-node::after,
+  html.js .group-tree .gt-root {
+    opacity: 1 !important;
+    transform: none !important;
     transition: none !important;
   }
   .season.entering,
