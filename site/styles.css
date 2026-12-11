@@ -1138,6 +1138,34 @@ html.entered .hi {
   object-position: bottom;
   filter: drop-shadow(0 12px 20px rgba(90, 50, 30, 0.3));
 }
+/* Brand posters: a large company logo on the right, like the portrait on The Pilot */
+.pal-digital {
+  background: radial-gradient(60% 80% at 74% 46%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(135deg, #f6f1ea, #e9ebf2 58%, #d6deee);
+}
+.pal-hall {
+  background: radial-gradient(60% 80% at 74% 46%, #fffaf6 0%, rgba(255, 250, 246, 0) 70%),
+    linear-gradient(135deg, #fbefe9, #f3d9df 58%, #e6bcc9);
+}
+.poster > img.poster-brand {
+  position: absolute;
+  inset: auto;
+  top: 9%;
+  right: 17%;
+  width: 52%;
+  height: 40%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 12px 18px rgba(90, 40, 60, 0.22));
+  transition: transform 0.9s var(--ease);
+}
+.poster > img.poster-brand.blend {
+  mix-blend-mode: multiply;
+  filter: none;
+}
+.ep-card:hover .poster > img.poster-brand {
+  transform: scale(1.06);
+}
 .poster-logo {
   position: absolute;
   left: 1rem;
