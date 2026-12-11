@@ -34,6 +34,6 @@ Then open http://localhost:5180.
 
 1. Push this folder to its own GitHub repository.
 2. In Cloudflare, go to **Workers & Pages → Create → Import a repository** and pick that repository.
-3. Project name: `archana-prasad-portfolio` (it must match `name` in `wrangler.jsonc`).
+3. Project name: `archanaprasad-portfolio` (it must match `name` in `wrangler.jsonc`).
 4. Build command: leave empty. Deploy command: `npx wrangler deploy`.
-5. The site will be at `https://archana-prasad-portfolio.<your-subdomain>.workers.dev`. If that address is different, update the `canonical`, `og:url` and `og:image` addresses at the top of `site/index.html`.
+5. The site will be at `https://archanaprasad-portfolio.<your-subdomain>.workers.dev`. If that address is different, update the `canonical`, `og:url` and `og:image` addresses at the top of `site/index.html`.
