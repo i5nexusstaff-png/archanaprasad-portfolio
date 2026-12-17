@@ -501,7 +501,7 @@
   // continue cards catch the light one after another
   $$('.ep-frame > .poster').forEach((p, i) => p.style.setProperty('--sd', `${i * 0.9}s`));
 
-  // Top 8 numbers fill with gold in turn
+  // Top 8 numbers fill with rose in turn
   const nio = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
@@ -517,7 +517,7 @@
     nio.observe(n);
   });
 
-  // a trail of gold sparkles behind the pointer
+  // a trail of pink sparkles behind the pointer
   if (fine && !reduced) {
     const pool = Array.from({ length: 22 }, () => {
       const sp = document.createElement('span');
@@ -673,7 +673,7 @@
     window.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
   }
 
-  /* ═══ Gold dust particles ═══ */
+  /* ═══ Rose dust particles ═══ */
   if (!reduced) {
     $$('canvas[data-particles]').forEach((canvas) => {
       const ctx = canvas.getContext && canvas.getContext('2d');
@@ -720,7 +720,7 @@
           if (d.x > 1.02) d.x = -0.02;
           const alpha = d.a * (0.6 + 0.4 * Math.sin(d.tw));
           ctx.beginPath();
-          ctx.fillStyle = d.rose ? `rgba(196,110,140,${alpha.toFixed(3)})` : `rgba(176,138,69,${alpha.toFixed(3)})`;
+          ctx.fillStyle = d.rose ? `rgba(240,130,165,${alpha.toFixed(3)})` : `rgba(207,79,124,${alpha.toFixed(3)})`;
           ctx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
           ctx.fill();
         }
