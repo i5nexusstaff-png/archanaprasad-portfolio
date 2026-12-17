@@ -26,7 +26,56 @@
   $$('.hero .hi').forEach((el, i) => el.style.setProperty('--i', i));
   $$('[data-stagger]').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
 
-  /* ── word-by-word blur-to-focus headings ── */
+  /* ── the name, letter by letter: the font's weight is the animation ── */
+  const heroName = $('.hero-name');
+  let letters = [];
+  $$(':scope > span', heroName).forEach((line) => {
+    const chars = [...line.textContent.trim()];
+    line.textContent = '';
+    chars.forEach((c) => {
+      const s = document.createElement('span');
+      s.className = 'lt';
+      s.textContent = c;
+      s.style.setProperty('--i', letters.length);
+      line.appendChild(s);
+      letters.push(s);
+    });
+  });
+  // once settled, letters near the pointer grow heavier; each keeps its own width, so nothing shifts
+  const wakeName = () => {
+    if (!fine || reduced || heroName.classList.contains('live')) return;
+    const em = parseFloat(getComputedStyle(heroName).fontSize);
+    const widths = letters.map((l) => l.getBoundingClientRect().width / em);
+    letters.forEach((l, i) => {
+      l.style.width = `${widths[i].toFixed(4)}em`;
+    });
+    heroName.classList.add('live');
+    let raf = 0;
+    let mx = 0;
+    let my = 0;
+    const weigh = () => {
+      raf = 0;
+      const boxes = letters.map((l) => l.getBoundingClientRect());
+      const reach = boxes[0].height * 1.5;
+      letters.forEach((l, i) => {
+        const b = boxes[i];
+        const d = Math.hypot(mx - (b.left + b.width / 2), my - (b.top + b.height / 2));
+        l.style.setProperty('--w', Math.round(500 + 220 * Math.pow(clamp(1 - d / reach), 1.5)));
+      });
+    };
+    $('[data-hero]').addEventListener(
+      'pointermove',
+      (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        if (!raf) raf = requestAnimationFrame(weigh);
+      },
+      { passive: true },
+    );
+    $('[data-hero]').addEventListener('pointerleave', () => letters.forEach((l) => l.style.setProperty('--w', 500)));
+  };
+
+  /* ── headings, word by word ── */
   $$('[data-reveal-text]').forEach((el) => {
     const label = el.textContent.replace(/\s+/g, ' ').trim();
     const nodes = [...el.childNodes];
@@ -109,17 +158,21 @@
   /* ═══ Opening titles ═══ */
   const opening = $('.opening');
   const BEATS = [
-    [300, 1], // studio card
-    [1900, 2], // ARCHANA
-    [2700, 3], // PRASAD
-    [3400, 4], // portrait
-    [4300, 5], // role
-    [5000, 6], // ▶ Enter
+    [100, 1], // studio card
+    [800, 2], // Archana
+    [1300, 3], // Prasad
+    [1500, 4], // portrait
+    [2100, 5], // role
+    [2400, 6], // Enter
   ];
   let beatTimers = [];
   let lastFocus = null;
 
-  const enter = () => requestAnimationFrame(() => root.classList.add('entered'));
+  const enter = () =>
+    requestAnimationFrame(() => {
+      root.classList.add('entered');
+      window.setTimeout(() => document.fonts.ready.then(wakeName), 2300);
+    });
 
   const runOpening = () => {
     beatTimers.forEach(clearTimeout);
@@ -329,17 +382,22 @@
     r.addEventListener('scroll', updateRails, { passive: true });
   });
 
-  /* ═══ Finale: TO BE CONTINUED… comes into focus ═══ */
-  const finale = $('[data-finale]');
+  /* ═══ Scroll-linked type ═══ */
   const finaleTitle = $('[data-finale-title]');
-  const paintFinale = () => {
-    if (reduced || !finale) return;
-    const r = finale.getBoundingClientRect();
+  const statement = $('.statement');
+  const words = $$('.statement .rw > span');
+  const paintType = () => {
+    if (reduced) return;
     const vh = window.innerHeight;
-    if (r.top > vh || r.bottom < 0) return;
-    const p = clamp((vh - r.top) / (vh * 0.8));
-    finaleTitle.style.letterSpacing = `${(0.2 - 0.19 * p).toFixed(3)}em`;
-    finaleTitle.style.opacity = clamp((p - 0.1) / 0.8).toFixed(3);
+    // the statement lights up one word at a time
+    const s = statement.getBoundingClientRect();
+    if (s.top < vh && s.bottom > 0) {
+      const p = clamp((vh * 0.88 - s.top) / (vh * 0.42 + s.height)) * (words.length + 1);
+      words.forEach((w, i) => w.style.setProperty('--lit', clamp(p - i).toFixed(2)));
+    }
+    // the closing title gains weight as it arrives
+    const f = finaleTitle.getBoundingClientRect();
+    if (f.top < vh && f.bottom > 0) finaleTitle.style.fontWeight = Math.round(100 + 400 * clamp((vh - f.top) / (vh * 0.5)));
   };
 
   /* ═══ Extra motion ═══ */
@@ -408,7 +466,7 @@
     if (!ribbonRaf) ribbonRaf = requestAnimationFrame(ribbonFrame);
   };
 
-  // photos open like a curtain, then drift slowly while on screen
+  // photos open upward once as their rail arrives
   const wipeGroups = [
     ['.top-rail', '.top-poster > img'],
     ['.episodes', '.episode-poster > .poster.photo > img'],
@@ -419,7 +477,6 @@
     $$(rail).forEach((r) => {
       $$(sel, r).forEach((img, i) => {
         img.classList.add('wipe');
-        if (!img.closest('.soft')) img.classList.add('drift');
         img.style.setProperty('--wd', `${Math.min(i, 6) * 0.09}s`);
         wipes.push(img);
       });
@@ -432,14 +489,29 @@
           // watch the frame: a fully clipped photo never counts as visible
           const img = e.target.querySelector(':scope > img.wipe');
           if (!img) return;
-          if (e.isIntersecting) img.classList.add('in', 'on-screen');
-          else img.classList.remove('on-screen');
+          if (e.isIntersecting) {
+            img.classList.add('in');
+            wio.unobserve(e.target);
+          }
         });
       },
       { threshold: 0.2 },
     );
     wipes.forEach((w) => wio.observe(w.parentElement));
   } else wipes.forEach((w) => w.classList.add('in'));
+
+  /* ═══ Buttons: the fill starts where the pointer enters, and drains where it leaves ═══ */
+  if (fine) {
+    const mark = (e) => {
+      const b = e.target instanceof Element && e.target.closest('.btn, .pill, .nav-play, .op-play, .btn-round');
+      if (!b || b.contains(e.relatedTarget)) return;
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--x', `${e.clientX - r.left}px`);
+      b.style.setProperty('--y', `${e.clientY - r.top}px`);
+    };
+    document.addEventListener('pointerover', mark, { passive: true });
+    document.addEventListener('pointerout', mark, { passive: true });
+  }
 
   /* ═══ One scroll loop ═══ */
   let ticking = false;
@@ -450,7 +522,7 @@
     if (y > 160 && y > lastY + 4) header.classList.add('hidden-up');
     else if (y < lastY - 4 || y <= 160) header.classList.remove('hidden-up');
     lastY = y;
-    paintFinale();
+    paintType();
     paintScrollBar();
     kickRibbons();
     if (heroVisible && !heroRaf) heroRaf = requestAnimationFrame(heroFrame);
@@ -498,7 +570,7 @@
       title: 'Every Celebration',
       lines: ['Weddings, receptions and engagements.', 'Birthdays, baby showers, naming ceremonies, anniversaries and corporate meetings.'],
     },
-    { kicker: 'Coming Soon', title: 'SASA Events', lines: ['The next venture from the SASA family is on its way.'] },
+    { kicker: 'Coming soon', title: 'SASA Events', lines: ['The next venture from the SASA family is on its way.'] },
     { kicker: 'Contact', title: 'Get in Touch', lines: ['Call or WhatsApp 63826 47949.', 'sasapartyhallofficial@gmail.com'], cta: { label: 'Message on WhatsApp', href: WA } },
   ];
   const reel = $('.reel');
