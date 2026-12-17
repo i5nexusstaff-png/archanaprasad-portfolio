@@ -24,7 +24,7 @@
 
   /* ── stagger indexes ── */
   $$('.hero .hi').forEach((el, i) => el.style.setProperty('--i', i));
-  $$('[data-stagger]').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
+  $$('[data-stagger], [data-fx="deal"]').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
 
   /* ── the name, letter by letter: the font's weight is the animation ── */
   const heroName = $('.hero-name');
@@ -99,6 +99,8 @@
           if (/^\s+$/.test(part)) el.appendChild(document.createTextNode(' '));
           else wrap(part);
         });
+      } else if (node.nodeName === 'BR') {
+        el.appendChild(node);
       } else if (node.nodeType === Node.ELEMENT_NODE) {
         // keep an <em> together, but let each of its words rise on its own
         const words = node.textContent.split(/(\s+)/);
@@ -130,6 +132,28 @@
     { rootMargin: '0px 0px -6% 0px', threshold: 0.12 },
   );
   $$('[data-fx], [data-reveal-text], [data-stagger]').forEach((el) => io.observe(el));
+
+  /* ── looping effects run only while their section is on screen ── */
+  const live = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('live', e.isIntersecting)));
+  $$('[data-live]').forEach((el) => live.observe(el));
+
+  /* ── the menu marks the section being read ── */
+  const navLinks = $$('.nav a');
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        const a = navLinks.find((l) => l.hash === `#${e.target.id}`);
+        if (!a) return;
+        if (e.isIntersecting) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    },
+    { rootMargin: '-45% 0px -54% 0px' },
+  );
+  navLinks.forEach((l) => {
+    const t = document.getElementById(l.hash.slice(1));
+    if (t) spy.observe(t);
+  });
 
   /* ── counters ── */
   const format = (n) => Math.round(n).toLocaleString('en-IN');
@@ -261,6 +285,44 @@
     heroVisible = e.isIntersecting;
     if (heroVisible && !heroRaf) heroRaf = requestAnimationFrame(heroFrame);
   }).observe(hero);
+
+  // arch and portrait drift apart slightly with the pointer, for depth
+  if (fine && !reduced) {
+    const inner = $('.hero-portrait-inner');
+    let tx = 0;
+    let ty = 0;
+    let x = 0;
+    let y = 0;
+    let raf = 0;
+    const ease = () => {
+      x += (tx - x) * 0.07;
+      y += (ty - y) * 0.07;
+      inner.style.setProperty('--px', x.toFixed(3));
+      inner.style.setProperty('--py', y.toFixed(3));
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.004 ? requestAnimationFrame(ease) : 0;
+    };
+    hero.addEventListener(
+      'pointermove',
+      (e) => {
+        tx = (e.clientX / window.innerWidth) * 2 - 1;
+        ty = (e.clientY / window.innerHeight) * 2 - 1;
+        if (!raf) raf = requestAnimationFrame(ease);
+      },
+      { passive: true },
+    );
+    // light follows the pointer across the SASA Way cards
+    $$('.value').forEach((v) =>
+      v.addEventListener(
+        'pointermove',
+        (e) => {
+          const b = v.getBoundingClientRect();
+          v.style.setProperty('--mx', `${e.clientX - b.left}px`);
+          v.style.setProperty('--my', `${e.clientY - b.top}px`);
+        },
+        { passive: true },
+      ),
+    );
+  }
 
   /* ═══ Explore cards ═══ */
   const epCards = $$('.ep-card');
@@ -431,7 +493,7 @@
     );
     anim.pause();
     anim.currentTime = ((group.scrollWidth / 70) * 1000) * 100000;
-    const r = { anim, rate: 1, visible: false };
+    const r = { rb, anim, rate: 1, visible: false };
     ribbons.push(r);
     new IntersectionObserver(([e]) => {
       r.visible = e.isIntersecting;
@@ -453,6 +515,7 @@
       r.rate += (target - r.rate) * 0.12;
       if (Math.abs(target - r.rate) > 0.01 || ribbonBoost > 0.02) moving = true;
       r.anim.playbackRate = r.rate;
+      r.rb.style.setProperty('--lean', `${(-ribbonDir * ribbonBoost * 2.6).toFixed(2)}deg`);
     });
     ribbonRaf = moving ? requestAnimationFrame(ribbonFrame) : 0;
   };

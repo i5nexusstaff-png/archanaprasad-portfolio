@@ -113,7 +113,7 @@
 
     <main id="main">
       <!-- ═══ Hero ═══ -->
-      <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+      <section class="hero" id="top" aria-labelledby="hero-title" data-hero data-live>
         <div class="hero-atmos" aria-hidden="true" data-hero-glow>
           <span class="glow glow-gold"></span>
           <span class="glow glow-blush"></span>
@@ -121,7 +121,7 @@
 
         <div class="hero-portrait" data-hero-portrait>
           <div class="hero-portrait-inner" data-hero-tilt>
-            <div class="rim" aria-hidden="true"></div>
+            <div class="rim" aria-hidden="true"><i class="glint"></i></div>
             <img src="/media/archana-prasad.webp" width="900" height="1236" alt="Archana Prasad, Managing Director, in a red embroidered kurta" fetchpriority="high" />
           </div>
         </div>
@@ -169,7 +169,7 @@
           <h2 id="continue-title" class="continue-title" data-reveal-text>Explore</h2>
         </div>
         <div class="rail-wrap">
-          <div class="rail gutter continue-rail" data-rail data-continue>
+          <div class="rail gutter continue-rail" data-rail data-continue data-fx="deal">
             <a class="ep-card" href="#about">
               <div class="ep-frame">
                 <div class="poster pal-champagne"><img class="poster-cutout" src="/media/archana-prasad.webp" alt="" loading="lazy" decoding="async" /></div>
@@ -271,7 +271,7 @@
           </div>
 
           <div class="pilot-copy">
-            <p class="pilot-quote" data-fx="up">
+            <p class="pilot-quote" data-reveal-text>
               Archana Prasad is the Managing Director of SASA Digitals and SASA Party Hall, two ventures rooted in Valasaravakkam, Chennai.
             </p>
             <p class="pilot-body" data-fx="up">
@@ -304,9 +304,9 @@
               </div>
             </dl>
 
-            <div class="genres" data-fx="up">
+            <div class="genres">
               <p class="mini-label">Expertise</p>
-              <ul>
+              <ul data-stagger>
                 <li>Branding</li>
                 <li>Digital marketing</li>
                 <li>Weddings</li>
@@ -334,7 +334,7 @@
         </div>
 
         <div class="gutter">
-          <div class="group-tree" data-fx="tree">
+          <div class="group-tree" data-fx="tree" data-live>
             <div class="gt-root">
               <div class="gt-root-card">
                 <span class="gt-avatar"><img src="/media/archana-prasad.webp" width="900" height="1236" alt="" loading="lazy" decoding="async" /></span>
@@ -676,13 +676,14 @@
         </ol>
 
         <div class="gutter statement-wrap">
-          <p class="statement" data-reveal-text>Every brand deserves to be <em>seen.</em> Every celebration deserves to be <em>remembered.</em></p>
+          <p class="statement" data-reveal-text>Every brand deserves to be <em>seen.</em> <br />Every celebration deserves to be <em>remembered.</em></p>
         </div>
       </section>
 
       <!-- ═══ Contact ═══ -->
-      <section class="finale" id="contact" aria-labelledby="contact-title" data-finale>
+      <section class="finale" id="contact" aria-labelledby="contact-title" data-finale data-live>
         <div class="finale-glow" aria-hidden="true"></div>
+        <div class="finale-arches" aria-hidden="true"><i></i><i></i><i></i></div>
         <h2 id="contact-title" class="finale-title" data-finale-title>Get in touch</h2>
 
         <div class="finale-name" data-fx="up">
@@ -713,7 +714,7 @@
 
         <div class="finale-follow" data-fx="up">
           <p class="finale-follow-label">Follow on Instagram</p>
-          <div class="finale-follow-row">
+          <div class="finale-follow-row" data-stagger>
             <a class="ig-link" href="https://www.instagram.com/sasadigitalofficial/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-instagram" /></svg><span><small>SASA Digitals</small>@sasadigitalofficial</span></a>
             <a class="ig-link" href="https://www.instagram.com/sasapartyhallofficial/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-instagram" /></svg><span><small>SASA Party Hall</small>@sasapartyhallofficial</span></a>
           </div>
