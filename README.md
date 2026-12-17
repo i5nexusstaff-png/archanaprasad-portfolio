@@ -10,7 +10,7 @@ Plain HTML, CSS and a little JavaScript. There is no build step.
 |---|---|
 | `site/index.html` | All the page content: text, links, phone number, email |
 | `site/styles.css` | Colours, fonts and layout. Colours are at the top under `:root` |
-| `site/main.js` | Opening titles, billboard parallax, season tabs, the ▶ Play Intro highlight reel (its slides are the `SLIDES` list), cursor, tilt and other animations |
+| `site/main.js` | Welcome screen, hero parallax, venture tabs, the Quick Overview slideshow (its slides are the `SLIDES` list) and scroll reveals |
 | `site/media/` | Photo and logos |
 | `source/` | The original photo (not published) |
 | `wrangler.jsonc` | Tells Cloudflare to publish the `site` folder |
@@ -19,8 +19,8 @@ Plain HTML, CSS and a little JavaScript. There is no build step.
 
 - **Phone / WhatsApp:** search `index.html` for `6382647949` (links) and `63826 47949` (shown text).
 - **Email:** search for `sasapartyhallofficial@gmail.com`.
-- **SASA Events goes live:** in `index.html`, find `Season 03` and replace the "Launching soon" card with episodes and a link, the same as the other two seasons. Also update the `SASA Events` slide in `SLIDES` in `main.js`.
-- **See the opening titles again:** they play once per browser tab. Use "Replay opening" at the bottom of the page, or open the site in a new tab.
+- **SASA Events goes live:** in `index.html`, find the `SASA Events` panel (`id="season-2"`) and replace the "Launching soon" card with service cards and a link, the same as the other two ventures. Also update the `SASA Events` slide in `SLIDES` in `main.js`.
+- **See the welcome screen again:** it plays once per browser tab. Use "Replay welcome screen" at the bottom of the page, or open the site in a new tab.
 
 ## Preview on your computer
 

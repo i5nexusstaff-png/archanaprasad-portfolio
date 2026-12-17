@@ -1,5 +1,5 @@
-// Archana Prasad: "The SASA Story".
-// Opening titles, billboard parallax, episode rails, seasons, highlight reel, cursor, magnetic buttons and tilt.
+// Archana Prasad: portfolio.
+// Welcome screen, hero parallax, card rails, venture tabs and the quick overview slideshow.
 (() => {
   const root = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -180,36 +180,17 @@
   /* ═══ Billboard: scroll parallax + pointer parallax ═══ */
   const hero = $('[data-hero]');
   const heroPortrait = $('[data-hero-portrait]');
-  const heroTilt = $('[data-hero-tilt]');
   const heroCopy = $('[data-hero-copy]');
   const whiteout = $('[data-hero-whiteout]');
-  const heroGlow = $('[data-hero-glow]');
-  const chips = $$('.chip');
-  let mx = 0;
-  let my = 0;
-  let px = 0;
-  let py = 0;
   let heroVisible = true;
   let heroRaf = 0;
   let lastHeroKey = '';
-
-  if (fine && !reduced) {
-    hero.addEventListener('pointermove', (e) => {
-      mx = (e.clientX / window.innerWidth) * 2 - 1;
-      my = (e.clientY / window.innerHeight) * 2 - 1;
-      if (!heroRaf) heroRaf = requestAnimationFrame(heroFrame);
-    });
-  }
 
   const heroFrame = () => {
     heroRaf = 0;
     if (reduced) return;
     const p = clamp(window.scrollY / hero.offsetHeight);
-    px += (mx - px) * 0.06;
-    py += (my - py) * 0.06;
-    if (Math.abs(mx - px) < 0.001) px = mx;
-    if (Math.abs(my - py) < 0.001) py = my;
-    const key = `${p.toFixed(4)}|${px.toFixed(4)}|${py.toFixed(4)}`;
+    const key = p.toFixed(4);
     if (key === lastHeroKey) {
       heroRaf = 0;
       return;
@@ -221,12 +202,6 @@
     heroCopy.style.transform = `translate3d(0, ${-30 * p}%, 0)`;
     heroCopy.style.opacity = fade;
     whiteout.style.opacity = clamp((p - 0.35) / 0.65);
-    heroTilt.style.transform = `perspective(1200px) translateX(${px * 10}px) rotateY(${px * 4}deg) rotateX(${-py * 3}deg)`;
-    chips.forEach((c) => {
-      const d = Number(c.dataset.depth);
-      c.style.transform = `translate3d(${-px * 18 * d}px, ${-py * 12 * d}px, 0)`;
-    });
-    heroGlow.style.transform = `translateX(${px * 6}%)`;
     if (heroVisible) heroRaf = requestAnimationFrame(heroFrame);
   };
   new IntersectionObserver(([e]) => {
@@ -234,45 +209,14 @@
     if (heroVisible && !heroRaf) heroRaf = requestAnimationFrame(heroFrame);
   }).observe(hero);
 
-  /* ═══ Continue exploring: watch progress per section ═══ */
-  const tracked = ['about', 'seasons', 'occasions', 'values', 'contact'];
-  let watched = {};
-  try {
-    watched = JSON.parse(store.get('ap-watch') || '{}');
-  } catch (e) {}
+  /* ═══ Explore cards ═══ */
   const epCards = $$('.ep-card');
-  const paintProgress = () => {
-    epCards.forEach((card) => {
-      const p = watched[card.dataset.track] || 0;
-      card.querySelector('.ep-bar > span').style.setProperty('--p', Math.max(0.04, p).toFixed(3));
-    });
-  };
-  const measureProgress = () => {
-    let changed = false;
-    const vh = window.innerHeight;
-    tracked.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const p = clamp((vh * 0.6 - r.top) / r.height);
-      if (p > (watched[id] || 0) + 0.01) {
-        watched[id] = p > 0.97 ? 1 : p;
-        changed = true;
-      }
-    });
-    if (changed) {
-      paintProgress();
-      store.set('ap-watch', JSON.stringify(watched));
-    }
-  };
-  paintProgress();
-
   if (fine) {
     const rail = $('[data-continue]');
     const setHover = (h) => {
       epCards.forEach((c, i) => {
-        c.style.setProperty('--shift', h === null || i === h ? '0px' : i < h ? '-14px' : '14px');
-        c.style.setProperty('--sc', i === h && !reduced ? 1.08 : 1);
+        c.style.setProperty('--shift', h === null || i === h ? '0px' : i < h ? '-5px' : '5px');
+        c.style.setProperty('--sc', i === h && !reduced ? 1.03 : 1);
         c.classList.toggle('is-hover', i === h);
       });
     };
@@ -394,8 +338,7 @@
     const vh = window.innerHeight;
     if (r.top > vh || r.bottom < 0) return;
     const p = clamp((vh - r.top) / (vh * 0.8));
-    finaleTitle.style.letterSpacing = `${(0.6 - 0.58 * p).toFixed(3)}em`;
-    finaleTitle.style.filter = `blur(${(16 * (1 - p)).toFixed(1)}px)`;
+    finaleTitle.style.letterSpacing = `${(0.2 - 0.19 * p).toFixed(3)}em`;
     finaleTitle.style.opacity = clamp((p - 0.1) / 0.8).toFixed(3);
   };
 
@@ -498,64 +441,6 @@
     wipes.forEach((w) => wio.observe(w.parentElement));
   } else wipes.forEach((w) => w.classList.add('in'));
 
-  // continue cards catch the light one after another
-  $$('.ep-frame > .poster').forEach((p, i) => p.style.setProperty('--sd', `${i * 0.9}s`));
-
-  // Top 8 numbers fill with rose in turn
-  const nio = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        nio.unobserve(e.target);
-      });
-    },
-    { threshold: 0.4 },
-  );
-  $$('.top-num').forEach((n, i) => {
-    n.style.setProperty('--nd', `${(i % 4) * 0.12 + 0.2}s`);
-    nio.observe(n);
-  });
-
-  // a trail of pink sparkles behind the pointer
-  if (fine && !reduced) {
-    const pool = Array.from({ length: 22 }, () => {
-      const sp = document.createElement('span');
-      sp.className = 'spark';
-      sp.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(sp);
-      return sp;
-    });
-    let next = 0;
-    let lastT = 0;
-    let lx = 0;
-    let ly = 0;
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        const now = performance.now();
-        if (now - lastT < 32 || Math.hypot(e.clientX - lx, e.clientY - ly) < 12) return;
-        if (root.classList.contains('op-lock') || root.classList.contains('reel-lock')) return;
-        lastT = now;
-        lx = e.clientX;
-        ly = e.clientY;
-        const sp = pool[next];
-        next = (next + 1) % pool.length;
-        const dx = (Math.random() - 0.5) * 40;
-        const dy = 18 + Math.random() * 30;
-        const sc = 0.6 + Math.random() * 0.9;
-        sp.animate(
-          [
-            { transform: `translate(${lx}px, ${ly}px) scale(${sc}) rotate(0deg)`, opacity: 1 },
-            { transform: `translate(${lx + dx}px, ${ly + dy}px) scale(0) rotate(160deg)`, opacity: 0 },
-          ],
-          { duration: 650 + Math.random() * 450, easing: 'cubic-bezier(.2,.7,.3,1)' },
-        );
-      },
-      { passive: true },
-    );
-  }
-
   /* ═══ One scroll loop ═══ */
   let ticking = false;
   const onScroll = () => {
@@ -565,7 +450,6 @@
     if (y > 160 && y > lastY + 4) header.classList.add('hidden-up');
     else if (y < lastY - 4 || y <= 160) header.classList.remove('hidden-up');
     lastY = y;
-    measureProgress();
     paintFinale();
     paintScrollBar();
     kickRibbons();
@@ -593,175 +477,29 @@
     updateRails();
   });
 
-  /* ═══ Tilt with glare ═══ */
-  if (fine && !reduced) {
-    $$('[data-tilt]').forEach((el) => {
-      const max = Number(el.dataset.tilt) || 6;
-      const glare = document.createElement('span');
-      glare.className = 'tilt-glare';
-      glare.setAttribute('aria-hidden', 'true');
-      el.appendChild(glare);
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top) / r.height;
-        el.style.transition = 'transform 0.12s linear';
-        el.style.transitionDelay = '0s';
-        el.style.transform = `perspective(1000px) rotateX(${((0.5 - y) * 2 * max).toFixed(2)}deg) rotateY(${((x - 0.5) * 2 * max).toFixed(2)}deg)`;
-        glare.style.opacity = '1';
-        glare.style.background = `radial-gradient(circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(255,255,255,0.7), transparent 55%)`;
-      });
-      el.addEventListener('pointerleave', () => {
-        el.style.transition = 'transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)';
-        el.style.transform = '';
-        glare.style.opacity = '0';
-      });
-    });
-  }
-
-  /* ═══ Magnetic buttons ═══ */
-  if (fine && !reduced) {
-    $$('[data-magnetic]').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - (r.left + r.width / 2)) * 0.35;
-        const y = (e.clientY - (r.top + r.height / 2)) * 0.35;
-        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      });
-      el.addEventListener('pointerleave', () => {
-        el.style.transform = '';
-      });
-    });
-  }
-
-  /* ═══ Custom cursor ═══ */
-  if (fine && !reduced) {
-    const cursor = $('.cursor');
-    const label = $('.cursor-label');
-    const LABELS = { view: 'VIEW', play: '▶', link: '↗', drag: '↔', close: '✕' };
-    let tx = -100;
-    let ty = -100;
-    let cx = -100;
-    let cy = -100;
-    let raf = 0;
-    root.classList.add('has-cursor');
-    const loop = () => {
-      cx += (tx - cx) * 0.35;
-      cy += (ty - cy) * 0.35;
-      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
-      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.2 ? requestAnimationFrame(loop) : 0;
-    };
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        if (e.pointerType !== 'mouse') return;
-        tx = e.clientX;
-        ty = e.clientY;
-        cursor.classList.add('is-visible');
-        const t = e.target instanceof Element ? e.target : null;
-        const tagged = t && t.closest('[data-cursor]');
-        const mode = tagged ? tagged.dataset.cursor : null;
-        cursor.classList.toggle('is-label', !!mode);
-        cursor.classList.toggle('is-link', !mode && !!(t && t.closest('a, button, [role="tab"]')));
-        if (mode) label.textContent = LABELS[mode] || '';
-        if (!raf) raf = requestAnimationFrame(loop);
-      },
-      { passive: true },
-    );
-    document.documentElement.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
-    window.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
-    window.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
-  }
-
-  /* ═══ Rose dust particles ═══ */
-  if (!reduced) {
-    $$('canvas[data-particles]').forEach((canvas) => {
-      const ctx = canvas.getContext && canvas.getContext('2d');
-      if (!ctx) return;
-      const count = Number(canvas.dataset.particles) || 40;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let w = 0;
-      let h = 0;
-      const resize = () => {
-        w = canvas.clientWidth;
-        h = canvas.clientHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      };
-      resize();
-      if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
-      const dots = Array.from({ length: count }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: Math.random() * 1.7 + 0.4,
-        vx: (Math.random() - 0.5) * 0.00012,
-        vy: -Math.random() * 0.00028 - 0.00006,
-        a: Math.random() * 0.55 + 0.25,
-        tw: Math.random() * Math.PI * 2,
-        rose: Math.random() < 0.22,
-      }));
-      let raf = 0;
-      let running = false;
-      let last = performance.now();
-      const tick = (now) => {
-        const dt = Math.min(50, now - last);
-        last = now;
-        ctx.clearRect(0, 0, w, h);
-        for (const d of dots) {
-          d.x += d.vx * dt;
-          d.y += d.vy * dt;
-          d.tw += dt * 0.002;
-          if (d.y < -0.02) {
-            d.y = 1.02;
-            d.x = Math.random();
-          }
-          if (d.x < -0.02) d.x = 1.02;
-          if (d.x > 1.02) d.x = -0.02;
-          const alpha = d.a * (0.6 + 0.4 * Math.sin(d.tw));
-          ctx.beginPath();
-          ctx.fillStyle = d.rose ? `rgba(240,130,165,${alpha.toFixed(3)})` : `rgba(207,79,124,${alpha.toFixed(3)})`;
-          ctx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        raf = requestAnimationFrame(tick);
-      };
-      new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && !running) {
-          running = true;
-          last = performance.now();
-          raf = requestAnimationFrame(tick);
-        } else if (!e.isIntersecting && running) {
-          running = false;
-          cancelAnimationFrame(raf);
-        }
-      }).observe(canvas);
-    });
-  }
-
   /* ═══ ▶ Play Intro: highlight reel ═══ */
   const WA = 'https://wa.me/916382647949?text=Hello%20Archana%20ma%E2%80%99am%2C%20I%20would%20like%20to%20connect%20with%20you.';
   const SLIDES = [
-    { kicker: 'Starring', title: 'Archana Prasad', lines: ['Managing Director', 'SASA Digitals · SASA Party Hall · SASA Events, coming soon'], chips: ['Valasaravakkam, Chennai'] },
+    { kicker: 'About', title: 'Archana Prasad', lines: ['Managing Director', 'SASA Digitals · SASA Party Hall · SASA Events, coming soon'], chips: ['Valasaravakkam, Chennai'] },
     {
-      kicker: 'Season 01',
+      kicker: 'Digital agency',
       title: 'SASA Digitals',
       lines: ['Websites, social media and advertising under one roof.', 'Meta Ads · Google Ads · Lead generation · Monthly reports'],
       chips: ['Branding', 'Social media', 'Ads', 'Free website audit'],
     },
     {
-      kicker: 'Season 02',
+      kicker: 'Event venue',
       title: 'SASA Party Hall',
       lines: ['3,800 sq. ft. of celebration space in Valasaravakkam.', '2,000 sq. ft. banquet hall · 800 sq. ft. open balcony · 1,000 sq. ft. dining hall'],
       chips: ['Fully air-conditioned', 'Themed stage', 'Catering support'],
     },
     {
-      kicker: 'Top Occasions',
+      kicker: 'Occasions',
       title: 'Every Celebration',
       lines: ['Weddings, receptions and engagements.', 'Birthdays, baby showers, naming ceremonies, anniversaries and corporate meetings.'],
     },
-    { kicker: 'Coming Soon', title: 'SASA Events', lines: ['The next chapter of the SASA family is in production.'] },
-    { kicker: 'The Next Episode', title: 'Let’s Talk', lines: ['Call or WhatsApp 63826 47949.', 'sasapartyhallofficial@gmail.com'], cta: { label: 'Message on WhatsApp', href: WA } },
+    { kicker: 'Coming Soon', title: 'SASA Events', lines: ['The next venture from the SASA family is on its way.'] },
+    { kicker: 'Contact', title: 'Get in Touch', lines: ['Call or WhatsApp 63826 47949.', 'sasapartyhallofficial@gmail.com'], cta: { label: 'Message on WhatsApp', href: WA } },
   ];
   const reel = $('.reel');
   const stage = $('.reel-stage');
@@ -806,11 +544,10 @@
       wrap.appendChild(c);
     }
     if (s.cta) {
-      const a = el('a', 'btn btn-ink', `▶  ${s.cta.label}`);
+      const a = el('a', 'btn btn-ink', s.cta.label);
       a.href = s.cta.href;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.dataset.cursor = 'play';
       wrap.appendChild(a);
     }
     stage.replaceChildren(wrap);
